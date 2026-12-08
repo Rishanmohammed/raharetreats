@@ -1,4 +1,796 @@
+/* ==================================================
+   01. GOOGLE FONTS
+================================================== */
+
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap');
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f8f0e3;color:#1e3b2c;font-family:'DM Sans',Arial,sans-serif}main{overflow:clip}img{max-width:100%;vertical-align:middle}a{color:inherit}button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}button{cursor:pointer}a,button,article{transition:background .25s,color .25s,transform .25s,box-shadow .25s}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #b78b40;outline-offset:4px}header{position:sticky;top:0;z-index:50;box-shadow:0 5px 25px #10271d20;background:#1e3b2cf5!important;backdrop-filter:blur(14px)}header nav{gap:clamp(14px,3vw,38px)!important}header nav a{color:#f8f0e3;text-decoration:none;font-size:14px;letter-spacing:.04em;padding:10px 0;white-space:nowrap}header nav a:hover,header nav a[aria-current=page]{color:#e5c68b}header nav .nav-cta{border:1px solid #cdb27a;border-radius:100px;padding:12px 25px}header nav .nav-cta:hover{background:#cdb27a;color:#17301f}.menu-toggle{display:none;color:#fff;background:transparent;border:1px solid #cdb27a;border-radius:30px;padding:10px 16px}section{scroll-margin-top:100px}section:not(.hero){padding-top:clamp(48px,7vw,104px)!important;padding-bottom:clamp(48px,7vw,104px)!important}section.hero{height:clamp(570px,78vh,820px)!important;display:flex;align-items:center} .hero>div:nth-of-type(2){width:100%;padding:0 5% 70px!important}.hero>div:nth-of-type(2)>div{margin-left:0!important;max-width:760px!important}.hero h1{font-size:clamp(48px,7vw,96px)!important;letter-spacing:-.045em;line-height:1.03!important}.hero p{font-size:clamp(17px,2vw,23px)!important}.hero+section{padding-top:0!important;padding-bottom:0!important;margin-top:-70px!important}h1,h2,h3{font-family:'Lora',Georgia,serif!important;text-wrap:balance}h1{font-size:clamp(36px,5vw,66px)!important;letter-spacing:-.035em}h2{font-size:clamp(24px,3.1vw,44px)!important;letter-spacing:-.025em}article h2,article h3{font-size:clamp(22px,2.5vw,32px)!important}article{border-radius:22px;overflow:hidden;box-shadow:0 8px 30px #203a2510}article:hover{transform:translateY(-4px);box-shadow:0 14px 35px #203a2520}article img{transition:transform .5s}article:hover img{transform:scale(1.035)}section a[style*="padding"],section button:not([data-action="q.toggle"]){border-radius:100px!important}section a[style*="padding"]:hover{transform:translateY(-2px);box-shadow:0 6px 18px #14271d25}section [style*="display: grid"]{min-width:0}section [style*="display: flex"]>*{min-width:0}section [style*="repeat(auto-fit"]{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))!important}section [style*="repeat(auto-fit, minmax(320px"]{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))!important}section [style*="background: #D9C9AC"]{background:linear-gradient(135deg,#e8ddc8,#c6b18c)!important}footer img{object-fit:contain}form label{display:flex;flex-direction:column;gap:9px;font-size:14px;font-weight:600;min-width:0}form input,form select,form textarea{width:100%;min-width:0;padding:14px;border:1px solid #c9b79a;border-radius:10px;background:#fffdf8;color:#1e3b2c}form input[type=checkbox]{width:20px}form .form-note,.form-note{font-size:14px;color:#784925;line-height:1.6}.journey{text-align:center;background:#f7eddf;padding-inline:5%}.journey>p{max-width:650px;margin:12px auto 30px}.eyebrow,.journey small{color:#8e2f2a;text-transform:uppercase;letter-spacing:.16em;font-size:13px}.journey-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;max-width:1240px;margin:50px auto 0;text-align:left}.journey-grid article{background:#fffaf2;padding:32px}.journey-grid p{line-height:1.7} [hidden]{display:none!important}.reveal{animation:appear .65s both}@keyframes appear{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:760px){header{padding:12px 5%!important}header img{height:44px!important}.menu-toggle{display:block}header nav{display:none!important;flex-basis:100%;flex-direction:column;align-items:stretch!important;gap:4px!important;padding:10px 0}header nav.open{display:flex!important}header nav a{padding:12px 8px}.hero{height:620px!important}.hero>div:nth-of-type(2){padding-bottom:60px!important}.hero>div:last-child{bottom:95px!important}.hero+section>div{padding:28px 16px!important;border-radius:26px!important}.hero+section>div>div{border-left:0!important}section [style*="repeat(2, minmax(0, 1fr))"]{grid-template-columns:1fr!important}section [style*="padding: 40px"],section [style*="padding: 32px"]{padding:24px!important}section [style*="margin-left: 18%"]{margin-left:0!important}section [style*="width: 50%"]{width:100%!important}section [style*="min-width: 320px"]{min-width:0!important}section [style*="min-width: 360px"]{min-width:0!important}section [style*="font-size: 64px"]{font-size:40px!important}footer{padding:36px 5%!important}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+
+/* ==================================================
+   02. GLOBAL STYLES & RESET
+================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: #F8F0E3;
+    color: #1E3B2C;
+    font-family: 'DM Sans', Arial, sans-serif;
+}
+
+main {
+    overflow: clip;
+}
+
+img {
+    max-width: 100%;
+    vertical-align: middle;
+}
+
+a {
+    color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button,
+a {
+    touch-action: manipulation;
+}
+
+button {
+    cursor: pointer;
+}
+
+a,
+button,
+article {
+    transition:
+        background 0.25s,
+        color 0.25s,
+        transform 0.25s,
+        box-shadow 0.25s;
+}
+
+
+/* ==================================================
+   03. ACCESSIBILITY
+================================================== */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #B78B40;
+    outline-offset: 4px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* ==================================================
+   04. HEADER & NAVIGATION
+================================================== */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 5px 25px #10271D20;
+    background: #1E3B2CF5 !important;
+    backdrop-filter: blur(14px);
+}
+
+header nav {
+    gap: clamp(14px, 3vw, 38px) !important;
+}
+
+header nav a {
+    color: #F8F0E3;
+    text-decoration: none;
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    padding: 10px 0;
+    white-space: nowrap;
+}
+
+header nav a:hover,
+header nav a[aria-current="page"] {
+    color: #E5C68B;
+}
+
+header nav .nav-cta {
+    border: 1px solid #CDB27A;
+    border-radius: 100px;
+    padding: 12px 25px;
+}
+
+header nav .nav-cta:hover {
+    background: #CDB27A;
+    color: #17301F;
+}
+
+
+/* Mobile Navigation Toggle */
+
+.menu-toggle {
+    display: none;
+    color: #FFFFFF;
+    background: transparent;
+    border: 1px solid #CDB27A;
+    border-radius: 30px;
+    padding: 10px 16px;
+}
+
+
+/* ==================================================
+   05. GLOBAL SECTION STYLES
+================================================== */
+
+section {
+    scroll-margin-top: 100px;
+}
+
+section:not(.hero) {
+    padding-top: clamp(48px, 7vw, 104px) !important;
+    padding-bottom: clamp(48px, 7vw, 104px) !important;
+}
+
+
+/* ==================================================
+   06. TYPOGRAPHY
+================================================== */
+
+h1,
+h2,
+h3 {
+    font-family: 'Lora', Georgia, serif !important;
+    text-wrap: balance;
+}
+
+h1 {
+    font-size: clamp(36px, 5vw, 66px) !important;
+    letter-spacing: -0.035em;
+}
+
+h2 {
+    font-size: clamp(16px, 3.1vw, 32px) !important;
+    letter-spacing: -0.025em;
+}
+
+article h2,
+article h3 {
+    font-size: clamp(22px, 2.5vw, 32px) !important;
+}
+
+
+/* ==================================================
+   07. HERO SECTION
+================================================== */
+
+section.hero {
+    height: clamp(570px, 78vh, 820px) !important;
+    display: flex;
+    align-items: center;
+}
+
+.hero > div:nth-of-type(2) {
+    width: 100%;
+    padding: 0 5% 70px !important;
+}
+
+.hero > div:nth-of-type(2) > div {
+    margin-left: 0 !important;
+    max-width: 760px !important;
+}
+
+.hero h1 {
+    font-size: clamp(48px, 7vw, 96px) !important;
+    letter-spacing: -0.045em;
+    line-height: 1.03 !important;
+}
+
+.hero p {
+    font-size: clamp(17px, 2vw, 23px) !important;
+}
+
+.hero + section {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    margin-top: -70px !important;
+}
+
+
+/* ==================================================
+   08. HERO BUTTONS
+================================================== */
+
+.retreat-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 16px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+}
+
+.retreat-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 32px;
+    border-radius: 50px;
+    font-family: 'Lora', serif;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+}
+
+
+/* Primary Button */
+
+.primary-btn {
+    background: #8E2F2A;
+    color: #F8F0E3;
+    border-color: #8E2F2A;
+}
+
+.primary-btn:hover {
+    background: #A8423B;
+    border-color: #A8423B;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(142, 47, 42, 0.3);
+}
+
+
+/* Secondary Button */
+
+.secondary-btn {
+    background: #8E2F2A;
+    color: #F8F0E3;
+}
+
+.secondary-btn:hover {
+    background: #A8423B;
+    border-color: #A8423B;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(205, 178, 122, 0.2);
+}
+
+
+/* Global Section Buttons */
+
+section a[style*="padding"],
+section button:not([data-action="q.toggle"]) {
+    border-radius: 100px !important;
+}
+
+section a[style*="padding"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px #14271D25;
+}
+
+
+/* ==================================================
+   09. ARTICLE & CARD STYLES
+================================================== */
+
+article {
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px #203A2510;
+}
+
+article:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 35px #203A2520;
+}
+
+article img {
+    transition: transform 0.5s;
+}
+
+article:hover img {
+    transform: scale(1.035);
+}
+
+
+/* ==================================================
+   10. GRID & FLEX LAYOUT
+================================================== */
+
+section [style*="display: grid"] {
+    min-width: 0;
+}
+
+section [style*="display: flex"] > * {
+    min-width: 0;
+}
+
+section [style*="repeat(auto-fit"] {
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 260px), 1fr)) !important;
+}
+
+section [style*="repeat(auto-fit, minmax(320px"] {
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 320px), 1fr)) !important;
+}
+
+section [style*="background: #D9C9AC"] {
+    background: linear-gradient(
+        135deg,
+        #E8DDC8,
+        #C6B18C
+    ) !important;
+}
+
+
+/* ==================================================
+   11. JOURNEY SECTION
+================================================== */
+
+.journey {
+    text-align: center;
+    background: #F7EDDF;
+    padding-inline: 5%;
+}
+
+.journey > p {
+    max-width: 650px;
+    margin: 12px auto 30px;
+}
+
+.eyebrow,
+.journey small {
+    color: #8E2F2A;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    font-size: 13px;
+}
+
+.journey-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 22px;
+    max-width: 1240px;
+    margin: 50px auto 0;
+    text-align: left;
+}
+
+.journey-grid article {
+    background: #FFFAF2;
+    padding: 32px;
+}
+
+.journey-grid p {
+    line-height: 1.7;
+}
+
+
+/* ==================================================
+   12. FORM STYLES
+================================================== */
+
+form label {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    min-width: 0;
+}
+
+form input,
+form select,
+form textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid #C9B79A;
+    border-radius: 10px;
+    background: #FFFDF8;
+    color: #1E3B2C;
+}
+
+form input[type="checkbox"] {
+    width: 20px;
+}
+
+form .form-note,
+.form-note {
+    font-size: 14px;
+    color: #784925;
+    line-height: 1.6;
+}
+
+
+/* ==================================================
+   13. FOOTER
+================================================== */
+
+footer img {
+    object-fit: contain;
+}
+
+
+/* ==================================================
+   14. BACK TO TOP BUTTON
+================================================== */
+
+#backToTop {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 45px;
+    height: 45px;
+    background: #1E3B2C;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 50%;
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 9999;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+#backToTop.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+#backToTop:hover {
+    background: #C9A96E;
+    transform: translateY(-5px);
+}
+
+
+/* ==================================================
+   15. HERO WHATSAPP BUTTON
+================================================== */
+
+/* ==================================================
+   15. HERO WHATSAPP BUTTON
+================================================== */
+
+.whatsapp-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    background: #25D366;
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    font-size: 30px;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+/* Hover Effect */
+
+.whatsapp-btn:hover {
+    background: #128C7E;
+    color: #FFFFFF;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+}
+
+/* WhatsApp Icon */
+
+.whatsapp-btn i {
+    line-height: 1;
+}
+
+/* Mobile Responsiveness */
+
+@media (max-width: 600px) {
+    .whatsapp-btn {
+        width: 48px;
+        height: 48px;
+        font-size: 26px;
+    }
+}
+
+/* ==================================================
+   16. ANIMATIONS
+================================================== */
+
+.reveal {
+    animation: appear 0.65s both;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ==================================================
+   17. RESPONSIVE DESIGN - TABLET & MOBILE
+================================================== */
+
+@media (max-width: 760px) {
+
+    /* Header & Navigation */
+
+    header {
+        padding: 12px 5% !important;
+    }
+
+    header img {
+        height: 44px !important;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    header nav {
+        display: none !important;
+        flex-basis: 100%;
+        flex-direction: column;
+        align-items: stretch !important;
+        gap: 4px !important;
+        padding: 10px 0;
+    }
+
+    header nav.open {
+        display: flex !important;
+    }
+
+    header nav a {
+        padding: 12px 8px;
+    }
+
+
+    /* Hero Section */
+
+    .hero {
+        height: 620px !important;
+    }
+
+    .hero > div:nth-of-type(2) {
+        padding-bottom: 60px !important;
+    }
+
+    .hero > div:last-child {
+        bottom: 95px !important;
+    }
+
+    .hero + section > div {
+        padding: 28px 16px !important;
+        border-radius: 26px !important;
+    }
+
+    .hero + section > div > div {
+        border-left: 0 !important;
+    }
+
+
+    /* Responsive Layout */
+
+    section [style*="repeat(2, minmax(0, 1fr))"] {
+        grid-template-columns: 1fr !important;
+    }
+
+    section [style*="padding: 40px"],
+    section [style*="padding: 32px"] {
+        padding: 24px !important;
+    }
+
+    section [style*="margin-left: 18%"] {
+        margin-left: 0 !important;
+    }
+
+    section [style*="width: 50%"] {
+        width: 100% !important;
+    }
+
+    section [style*="min-width: 320px"] {
+        min-width: 0 !important;
+    }
+
+    section [style*="min-width: 360px"] {
+        min-width: 0 !important;
+    }
+
+    section [style*="font-size: 64px"] {
+        font-size: 40px !important;
+    }
+
+
+    /* Footer */
+
+    footer {
+        padding: 36px 5% !important;
+    }
+}
+
+
+/* ==================================================
+   18. RESPONSIVE DESIGN - SMALL MOBILE
+================================================== */
+
+@media (max-width: 600px) {
+
+    .retreat-buttons {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .retreat-btn {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 14px 24px;
+    }
+}
+/* ==================================================
+   HOLIDAY EXTENSION SECTION
+================================================== */
+
+section.holiday-extension {
+    background: #F1E5CE;
+    padding: 24px 5% !important;
+    margin-top: 30px;
+}
+
+.holiday-container {
+    display: grid;
+    grid-template-columns: 25% 1fr;
+    align-items: center;
+    gap: 48px;
+    max-width: 1340px;
+    margin: 0 auto;
+}
+
+
+/* Holiday Image */
+
+.holiday-image {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 16px;
+}
+
+.holiday-image img {
+    display: block;
+    width: 100%;
+    height: 165px;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.5s ease;
+}
+
+.holiday-image:hover img {
+    transform: scale(1.04);
+}
+
+
+/* Holiday Content */
+
+.holiday-content h2 {
+    margin: 0 0 12px;
+    font-family: 'Lora', serif;
+    font-size: clamp(24px, 2.8vw, 36px) !important;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #1E3B2C;
+    letter-spacing: -0.025em;
+}
+
+.holiday-content p {
+    margin: 0;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: #3A4F43;
+}
+
+
+/* ==================================================
+   HOLIDAY EXTENSION - MOBILE RESPONSIVENESS
+================================================== */
+
+@media (max-width: 760px) {
+
+    section.holiday-extension {
+        padding: 24px 5% !important;
+        margin-top: 24px;
+    }
+
+    .holiday-container {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .holiday-image img {
+        height: 200px;
+    }
+
+    .holiday-content h2 {
+        font-size: 28px !important;
+        margin-bottom: 10px;
+    }
+
+    .holiday-content p {
+        font-size: 16px;
+        line-height: 1.7;
+    }
+}
+
+
+/* ==================================================
+   19. REDUCED MOTION ACCESSIBILITY
+================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+/* ==================================================
+   GOOGLE MAPS
+================================================== */
+
+.location-map {
+    width: 100%;
+    height: 180px;
+    margin-top: 32px;
+    background: #2A4A39;
+    border: 1px solid #CDB27A;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.location-map iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* Mobile Responsiveness */
+
+@media (max-width: 760px) {
+    .location-map {
+        height: 220px;
+        margin-top: 24px;
+    }
+}
