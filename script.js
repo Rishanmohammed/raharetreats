@@ -142,12 +142,12 @@ if ('IntersectionObserver' in window) {
             });
         },
         {
-            threshold: 0.12
+            threshold: 0.05
         }
     );
 
     const animatedElements = document.querySelectorAll(
-        'article, .journey-grid'
+        'section:not(.hero)' 
     );
 
     animatedElements.forEach((element) => {
@@ -182,5 +182,113 @@ if (backToTop) {
             top: 0,
             behavior: 'smooth'
         });
+    });
+}
+// Shared contact configuration: use digits only, including country code.
+const WHATSAPP_NUMBER = '971557396766';
+const whatsappMessage = 'Hello, I would like to know more';
+document.querySelectorAll('[data-whatsapp]').forEach(link => {
+    link.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`;
+});
+const floatingWhatsApp = document.querySelector('.floating-whatsapp');
+const siteHeader = document.querySelector('.site-header');
+function updateScrollControls() {
+    const y = window.scrollY;
+    siteHeader?.classList.toggle('scrolled', y > 30);
+    if (floatingWhatsApp) {
+        const visible = y > 200;
+        floatingWhatsApp.classList.toggle('show', visible);
+        floatingWhatsApp.setAttribute('aria-hidden', String(!visible));
+        floatingWhatsApp.tabIndex = visible ? 0 : -1;
+    }
+    backToTop?.classList.toggle('show', y > 300);
+}
+window.addEventListener('scroll', updateScrollControls, {passive:true});
+updateScrollControls();
+menu?.addEventListener('click', () => siteHeader?.classList.toggle('menu-open', nav.classList.contains('open')));
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && nav?.classList.contains('open')) {
+        nav.classList.remove('open'); siteHeader?.classList.remove('menu-open');
+        menu.setAttribute('aria-expanded','false'); menu.focus();
+    }
+});
+
+
+/* ==================================================
+   ANIMATED CUSTOM CURSOR
+================================================== */
+
+const cursorDot = document.querySelector('.cursor-dot');
+const cursorRing = document.querySelector('.cursor-ring');
+
+if (
+    cursorDot &&
+    cursorRing &&
+    window.matchMedia(
+        '(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)'
+    ).matches
+) {
+    let mouseX = 0;
+    let mouseY = 0;
+
+    let ringX = 0;
+    let ringY = 0;
+
+    // Track Mouse Movement
+
+    document.addEventListener('mousemove', (e) => {
+
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+
+        if (!document.body.classList.contains('cursor-active')) {
+            ringX = mouseX;
+            ringY = mouseY;
+        }
+
+        document.body.classList.add('cursor-active');
+
+        cursorDot.style.left = `${mouseX}px`;
+        cursorDot.style.top = `${mouseY}px`;
+
+    });
+
+    // Smooth Circle Animation
+
+    function animateCursor() {
+
+        ringX += (mouseX - ringX) * 0.12;
+        ringY += (mouseY - ringY) * 0.12;
+
+        cursorRing.style.left = `${ringX}px`;
+        cursorRing.style.top = `${ringY}px`;
+
+        requestAnimationFrame(animateCursor);
+    }
+
+    animateCursor();
+
+    // Expand Cursor on Hover
+
+    document.querySelectorAll('a, button').forEach((element) => {
+
+        element.addEventListener('mouseenter', () => {
+            cursorRing.classList.add('cursor-hover');
+        });
+
+        element.addEventListener('mouseleave', () => {
+            cursorRing.classList.remove('cursor-hover');
+        });
+
+    });
+
+    // Hide Cursor When Leaving Website
+
+    document.addEventListener('mouseleave', () => {
+        document.body.classList.remove('cursor-active');
+    });
+
+    window.addEventListener('blur', () => {
+        document.body.classList.remove('cursor-active');
     });
 }
