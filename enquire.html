@@ -1,278 +1,282 @@
 <!DOCTYPE html>
+
 <html lang="en">
- <head>
-  <meta charset="utf-8"/>
-  <meta content="width=device-width,initial-scale=1" name="viewport"/>
-  <title>
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>
    Raha Retreats – Enquire
   </title>
-  <link href="style.css" rel="stylesheet"/>
-  <script defer="" src="script.js">
-  </script>
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet"/>
- </head>
- <body class="inner-page">
-  <main>
-   <div style="font-family: 'DM Sans', sans-serif; color: var(--primary); background: var(--surface); min-height: 100vh">
-    <!-- NAVIGATION -->
-    <header class="site-header">
-     <div class="nav-inner">
-      <a aria-label="Raha Retreats home" href="index.html">
-       <img alt="Raha Retreats" decoding="async" src="assets/1ef17fb4b86a5c.png" style="height: 56px; display: block"/>
-      </a>
-      <button aria-controls="site-nav" aria-expanded="false" aria-label="Toggle navigation" class="menu-toggle">
-       Menu ☰
-      </button>
-      <nav id="site-nav">
-       <a class="" href="index.html">
-        Home
-       </a>
-       <a class="" href="retreats.html">
-        Retreats
-       </a>
-       <a class="" href="how-it-works.html">
-        How it works
-       </a>
-       <a class="" href="about.html">
-        About
-       </a>
-       <a aria-current="page" class="nav-cta" href="enquire.html">
-        Enquire
-       </a>
-      </nav>
-     </div>
-    </header>
-    <section class="content-section" style="padding: 80px 5% 104px">
-     <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 64px; align-items: flex-start">
-      <div style="flex: 999 1 560px; min-width: 0">
-       <p style="margin: 0; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent)">
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<link href="./style.css" rel="stylesheet"/><script defer="" src="./script.js"></script></head>
+<body class="page-enquire"><header class="site-header"><div class="nav-inner"><a aria-label="Raha Retreats home" class="brand" href="./"><img alt="Raha Retreats" src="./assets/1ef17fb4b86a5c.png"/></a><button aria-controls="site-nav" aria-expanded="false" class="menu-toggle" type="button">Menu ☰</button><nav aria-label="Main navigation" id="site-nav"><a href="./">Home</a><a href="./retreats.html">Retreats</a><a href="./how-it-works.html">How we work</a><a href="./about.html">About</a><a aria-current="page" class="nav-cta" href="./enquire.html">Enquire</a></nav></div></header>
+<main>
+<div class="layout-1">
+<!-- NAVIGATION -->
+
+<section class="content-section layout-63">
+<div class="layout-64">
+<div class="layout-65">
+<p class="layout-51">
         Plan my retreat
        </p>
-       <h1 style="margin: 12px 0 0; font-family: 'Lora', serif; font-weight: 500; font-size: 54px; line-height: 1.1">
+<h1 class="layout-66">
         Begin with a conversation
        </h1>
-       <p style="margin: 20px 0 40px; font-size: 18px; line-height: 1.65; color: var(--text); max-width: 600px">
+<p class="layout-67">
         Share a few details and a retreat advisor will contact you within one working day to arrange your free consultation.
        </p>
-       <form data-action="enquiry" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
-        <label>
+<form class="layout-68" data-action="enquiry">
+<label>
          Full name
          <input autocomplete="name" name="name" required="" type="text"/>
-        </label>
-        <label>
+</label>
+<label>
          Email
          <input autocomplete="email" name="email" required="" type="email"/>
-        </label>
-        <label>
+</label>
+<label>
          Phone / WhatsApp
          <input autocomplete="tel" name="phone" placeholder="+971" type="tel"/>
-        </label>
-        <label>
+</label>
+<label>
          Country of residence
          <select name="country">
-          <option>
+<option>
            United Arab Emirates
           </option>
-          <option>
+<option>
            Saudi Arabia
           </option>
-          <option>
+<option>
            Qatar
           </option>
-          <option>
+<option>
            Kuwait
           </option>
-          <option>
+<option>
            Oman
           </option>
-          <option>
+<option>
            Bahrain
           </option>
-          <option>
+<option>
            Other
           </option>
-         </select>
-        </label>
-        <label>
+</select>
+</label>
+<label>
          Retreat of interest
          <select name="retreat">
-          <option>
+<option>
            Not sure yet, please advise
           </option>
-          <option>
+<option>
            Rejuvenation
           </option>
-          <option>
+<option>
            Detox &amp; Renewal
           </option>
-          <option>
+<option>
            Rest &amp; Sleep
           </option>
-          <option>
+<option>
            Signature Raha (private)
           </option>
-         </select>
-        </label>
-        <label>
+<option value="unwind">Raha Unwind</option><option value="restore">Raha Restore</option><option value="rejuvenate">Raha Rejuvenate</option><option value="revive">Raha Revive</option></select>
+</label>
+<label>
          Number of guests
          <select name="guests">
-          <option>
+<option>
            1
           </option>
-          <option>
+<option>
            2
           </option>
-          <option>
+<option>
            3–4
           </option>
-          <option>
+<option>
            5 or more
           </option>
-         </select>
-        </label>
-        <label>
+</select>
+</label>
+<label>
          Preferred language
          <select name="language">
-          <option>
+<option>
            Arabic
           </option>
-          <option>
+<option>
            English
           </option>
-         </select>
-        </label>
-        <label>
+</select>
+</label>
+<label>
          Assistant preference
          <select name="assistant">
-          <option>
+<option>
            No preference
           </option>
-          <option>
+<option>
            Female assistant, please
           </option>
-         </select>
-        </label>
-        <label>
+</select>
+</label>
+<label>
          Preferred month
          <input name="month" type="month"/>
-        </label>
-        <label>
+</label>
+<label>
          Preferred length
          <select name="length">
-          <option>
+<option>
            7 nights
           </option>
-          <option>
+<option>
            10 nights
           </option>
-          <option>
+<option>
            14 nights
           </option>
-          <option>
+<option>
            21 nights
           </option>
-          <option>
+<option>
            Flexible
           </option>
-         </select>
-        </label>
-        <label style="grid-column: 1 / -1">
+</select>
+</label>
+<label class="layout-69">
          What would you like from your retreat?
-         <textarea name="message" rows="5" style="resize: vertical"></textarea>
-        </label>
-        <label style="grid-column: 1 / -1; flex-direction: row; align-items: flex-start; gap: 12px; font-weight: 400; font-size: 14px; line-height: 1.5; color: var(--text)">
-         <input name="consent" required="" style="width: 20px; min-height: 20px; height: 20px; padding: 0; margin: 2px 0 0; flex-shrink: 0" type="checkbox"/>
+         <textarea class="layout-70" name="message" rows="5"></textarea>
+</label>
+<label class="layout-71">
+<input class="layout-72" name="consent" required="" type="checkbox"/>
          I agree that Raha Retreats may contact me about my enquiry. [Link to privacy policy]
         </label>
-        <div style="grid-column: 1 / -1">
-         <button style="font-family: inherit; font-size: 16px; font-weight: 600; padding: 18px 36px; min-height: 52px; background: var(--accent); color: var(--surface); border: 0; cursor: pointer" type="submit">
+<div class="layout-69">
+<button class="layout-73" type="submit">
           Send my enquiry
          </button>
-        </div>
-        <p class="form-note" role="status" style="grid-column: 1 / -1">
-        </p>
-       </form>
-      </div>
-      <aside style="flex: 1 1 320px; min-width: 0; background: var(--primary); color: var(--surface); padding: 40px">
-       <h2 style="margin: 0; font-family: 'Lora', serif; font-weight: 500; font-size: 28px">
+</div>
+<p class="form-note layout-69" role="status">
+</p>
+<p class="enquiry-disclosure">Your enquiry opens WhatsApp for you to review and send.</p></form>
+</div>
+<aside class="layout-74">
+<h2 class="layout-75">
         Prefer to talk?
        </h2>
-       <p style="margin: 12px 0 28px; font-size: 15px; line-height: 1.6; color: #E9DCC7">
+<p class="layout-76">
         Our Dubai team is happy to answer questions before you enquire.
        </p>
-       <a data-whatsapp="" href="https://wa.me/971557396766?text=Hello%2C%20I%20would%20like%20to%20know%20more%20about%20your%20services." rel="noopener noreferrer" style="display: block;
-          text-align: center;
-          background: #CDB27A;
-          color: var(--primary);
-          text-decoration: none;
-          padding: 16px;
-          font-weight: 600;
-          font-size: 15px;" target="_blank" title="Chat with us on WhatsApp">
+<a class="layout-77" data-whatsapp="" href="https://wa.me/971557396766" rel="noopener noreferrer" target="_blank" title="Chat with us on WhatsApp">
         WhatsApp us
        </a>
-       <div style="margin-top: 32px; display: flex; flex-direction: column; gap: 20px; font-size: 15px; line-height: 1.6">
-        <div>
-         <p style="margin: 0; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #CDB27A">
+<div class="layout-78">
+<div>
+<p class="layout-79">
           Phone
          </p>
-         <p style="margin: 4px 0 0">
+<p class="layout-80">
           [+971 557396766]
          </p>
-        </div>
-        <div>
-         <p style="margin: 0; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #CDB27A">
+</div>
+<div>
+<p class="layout-79">
           Email
          </p>
-         <p style="margin: 4px 0 0">
+<p class="layout-80">
           hello@raharetreats.ae
          </p>
-        </div>
-        <div>
-         <p style="margin: 0; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #CDB27A">
+</div>
+<div>
+<p class="layout-79">
           Visit us
          </p>
-         <p style="margin: 4px 0 0">
+<p class="layout-80">
           Oud Mehta
           <br/>
           Dubai, United Arab Emirates
          </p>
-        </div>
-        <div>
-         <p style="margin: 0; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #CDB27A">
+</div>
+<div>
+<p class="layout-79">
           Hours
          </p>
-         <p style="margin: 4px 0 0">
+<p class="layout-80">
           [Mon – Fri, 9:00 – 18:00]
          </p>
-        </div>
-       </div>
-       <!-- GOOGLE MAPS -->
-       <div class="location-map">
-        <iframe allowfullscreen="" height="100%" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3609.1225498956687!2d55.315251399999994!3d25.232797!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f5d34a6b930bb%3A0xe2616d677904ecde!2sOud%20Metha!5e0!3m2!1sen!2sae!4v1796743743277!5m2!1sen!2sae" style="border: 0;" title="Raaha Retreats Location" width="100%">
-        </iframe>
-       </div>
-      </aside>
-     </div>
-    </section>
-    <footer style="background: #17301F; padding: 48px 5%; color: #B9C2B5">
-     <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center">
-      <img alt="Raha Retreats, an initiative by Skybound Travels" decoding="async" loading="lazy" src="assets/0ff4ce3c64adc1.png" style="height: 80px"/>
-      <p style="margin: 0; font-size: 13px; line-height: 1.7; max-width: 640px">
-       Raha Retreats arranges travel and wellness stays. Ayurvedic programmes are delivered by qualified practitioners at our partner resorts and are not a substitute for medical advice. © 2026 Skybound Travels, Dubai.
-      </p>
-     </div>
-    </footer>
-   </div>
-   <button aria-label="Back to top" id="backToTop">
-    ↑
-   </button>
-  </main>
-  <a aria-hidden="true" aria-label="Chat with us on WhatsApp" class="floating-whatsapp" data-whatsapp="" href="https://wa.me/971557396766?text=Hello%2C%20I%20would%20like%20to%20know%20more" rel="noopener noreferrer" tabindex="-1" target="_blank">
-   <i aria-hidden="true" class="fa-brands fa-whatsapp">
-   </i>
-  </a>
-  <!-- Animated Custom Cursor -->
-<div class="cursor-dot" aria-hidden="true"></div>
-<div class="cursor-ring" aria-hidden="true"></div>
- </body>
+</div>
+</div>
+<!-- GOOGLE MAPS -->
+<div class="location-map">
+<iframe allowfullscreen="" class="layout-81" height="100%" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3609.1225498956687!2d55.315251399999994!3d25.232797!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f5d34a6b930bb%3A0xe2616d677904ecde!2sOud%20Metha!5e0!3m2!1sen!2sae!4v1796743743277!5m2!1sen!2sae" title="Raaha Retreats Location" width="100%">
+</iframe>
+</div>
+</aside>
+</div>
+</section>
+
+</div>
+
+</main>
+
+<!-- Animated Custom Cursor -->
+
+
+<footer class="footer-style-142">
+<div class="div-style-143">
+<div class="div-style-144">
+<div class="div-style-145">
+<span class="span-style-146"><svg aria-hidden="true" fill="none" height="44" stroke="#F8F0E3" stroke-width="1.4" viewbox="0 0 44 44" width="44">
+<circle cx="22" cy="22" r="20.5"></circle>
+<path d="M10 24c2 6 7 9 12 9s10-3 12-9z"></path>
+<path d="M8 24h28"></path>
+<path d="M22 10c-1.5 2-1.5 3.5 0 4.5 1.5-1 1.5-2.5 0-4.5z"></path></svg><span class="span-style-8"><span class="span-style-9">raha</span><span class="span-style-10">RETREATS</span></span></span>
+<p class="p-style-147">The luxury of slowing down.</p>
+<p class="p-style-148">
+                  An initiative by Skybound Travels, Dubai
+                </p>
+</div>
+<div class="div-style-149">
+<p class="p-style-150">VISIT US</p>
+<address class="address-style-151">
+                  Skybound Travels<br/>[Office number, building]<br/>[Street,
+                  area]<br/>Dubai, United Arab Emirates
+                </address>
+<p class="p-style-148">[Sun–Thu, 9 am – 6 pm]</p>
+<a class="a-style-152" href="#">Get directions →</a>
+</div>
+<div class="div-style-149">
+<p class="p-style-150">TALK TO US</p>
+<a class="a-style-152" href="https://wa.me/971557396766">WhatsApp · +971 55 739 6766</a><a class="a-style-152" href="#">Call · [+971 phone]</a><a class="a-style-152" href="#">[hello@domain]</a>
+</div>
+<div class="div-style-149">
+<p class="p-style-150">EXPLORE</p>
+<a class="a-style-152" href="./retreats/unwind.html">Raha Unwind</a><a class="a-style-152" href="./retreats/restore.html">Raha Restore</a><a class="a-style-152" href="./retreats/rejuvenate.html">Raha Rejuvenate</a><a class="a-style-152" href="./retreats/revive.html">Raha Revive</a><a class="a-style-152" href="./how-it-works.html">How we work</a><a class="a-style-152" href="./about.html">About</a>
+</div>
+</div>
+<div class="div-style-153">
+<p class="p-style-154">
+                Raha Retreats arranges travel and wellness stays. Ayurvedic
+                programmes are delivered by qualified practitioners at partner
+                resorts and are not a substitute for medical advice.
+              </p>
+<div class="div-style-155">
+<div class="div-style-156">
+<a class="a-style-157" href="#">Privacy policy</a><a class="a-style-157" href="#">Terms</a><a class="a-style-157" href="#">Cancellation policy</a>
+</div>
+<p class="h3-style-131">
+                  © 2026 Skybound Travels LLC · Trade licence [number]
+                </p>
+</div>
+</div>
+</div>
+</footer></body>
 </html>
