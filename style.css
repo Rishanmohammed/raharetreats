@@ -315,7 +315,7 @@ a{color:#F8F0E3;text-decoration:none}a:hover{color:#E9DCC7}
 .section-style-38 {
     background: #E9DCC7;
     color: #1E3B2C;
-    padding: 112px 6%;
+    padding: 80px 5%;
 }
 
 .div-style-39 {
@@ -2736,4 +2736,712 @@ html { scroll-behavior: smooth; }
 
 .back-to-retreats:hover span {
     transform: translateX(-5px);
+}
+
+/* ========================================
+   GUEST TESTIMONIALS
+======================================== */
+
+.testimonials-section {
+    padding: 80px 5%;
+    background: #F8F0E3;
+    color: #1E3B2C;
+}
+
+.testimonials-container {
+    max-width: 1440px;
+    margin: 0 auto;
+}
+
+/* Section header */
+
+.testimonials-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px 32px;
+    margin-bottom: 36px;
+}
+
+.testimonials-header h2 {
+    margin: 0;
+    font-family: 'Lora', serif;
+    font-size: clamp(30px, 3.2vw, 46px);
+    font-weight: 500;
+    line-height: 1.2;
+    color: #1E3B2C;
+}
+
+.testimonials-header p {
+    margin: 0;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #4A564E;
+}
+
+/* Testimonials grid */
+
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+/* Testimonial card */
+
+.testimonial-card {
+    display: flex;
+    flex-direction: column;
+    padding: 32px;
+    background: #FFFDF8;
+    border: 1px solid #E8DCC6;
+    border-radius: 26px;
+    min-width: 0;
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.testimonial-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(30, 59, 44, 0.06);
+}
+
+/* Quotation mark */
+
+.testimonial-quote {
+    display: block;
+    font-family: 'Lora', serif;
+    font-size: 64px;
+    font-weight: 600;
+    line-height: 0.9;
+    color: #CDB27A;
+    margin-bottom: 20px;
+}
+
+/* Guest review */
+
+.testimonial-card blockquote {
+    margin: 0 0 24px;
+    font-family: 'Lora', serif;
+    font-size: 20px;
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.65;
+    color: #1E3B2C;
+    flex: 1;
+}
+
+/* Guest information */
+
+.testimonial-guest {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-top: 20px;
+    border-top: 1px solid #E8DCC6;
+}
+
+.guest-avatar {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #E8DCC6;
+    overflow: hidden;
+}
+
+.guest-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.guest-details {
+    min-width: 0;
+}
+
+.guest-details h3 {
+    margin: 0 0 4px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #1E3B2C;
+    overflow-wrap: anywhere;
+}
+
+.guest-details p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #8E3B2E;
+}
+
+/* Tablet responsiveness */
+
+@media (max-width: 1024px) {
+    .testimonials-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .testimonials-section {
+        padding: 64px 5%;
+    }
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 640px) {
+    .testimonials-section {
+        padding: 48px 5%;
+    }
+
+    .testimonials-header {
+        align-items: flex-start;
+        margin-bottom: 24px;
+        gap: 12px;
+    }
+
+    .testimonials-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .testimonial-card {
+        padding: 24px;
+        border-radius: 20px;
+    }
+
+    .testimonial-card blockquote {
+        font-size: 18px;
+    }
+
+    .testimonials-header p {
+        font-size: 14px;
+    }
+
+    .guest-avatar {
+        width: 44px;
+        height: 44px;
+    }
+}
+
+/* Conversation section logo */
+
+.conversation-logo {
+    display: block;
+    width: 160px;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto 12px;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 600px) {
+    .conversation-logo {
+        width: 120px;
+    }
+}
+/* ========================================
+   HOMEPAGE RETREAT CARDS
+======================================== */
+
+.page-index .div-style-66 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch;
+}
+
+/* Card container */
+
+.page-index .article-style-67 {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 16px;
+    box-sizing: border-box;
+}
+
+/* Card image container */
+
+.page-index .div-style-75 {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    flex-shrink: 0;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+}
+
+/* Card image */
+
+.page-index .div-style-75 img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.5s ease;
+}
+
+/* Image hover animation */
+
+.page-index .article-style-67:hover .div-style-75 img {
+    transform: scale(1.05);
+}
+
+/* Card content */
+
+.page-index .div-style-68 {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 24px;
+    gap: 12px;
+}
+
+/* Description */
+
+.page-index .p-style-71 {
+    flex: 1;
+}
+
+/* Keep links aligned at the bottom */
+
+.page-index .a-style-74 {
+    margin-top: auto;
+    align-self: flex-start;
+}
+
+/* Tablet responsiveness */
+
+@media (max-width: 1024px) {
+    .page-index .div-style-66 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 600px) {
+    .page-index .div-style-66 {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .page-index .div-style-68 {
+        padding: 20px;
+    }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .page-index .div-style-75 img {
+        transition: none;
+    }
+
+    .page-index .article-style-67:hover .div-style-75 img {
+        transform: none;
+    }
+}
+/* ========================================
+   HERO BACKGROUND VIDEO
+======================================== */
+
+.page-index .div-style-2 {
+    position: relative;
+    overflow: hidden;
+    background: url("./assets/Hero.png") center / cover no-repeat;
+}
+
+.page-index .hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    pointer-events: none;
+}
+
+/* Mobile video positioning */
+
+@media (max-width: 600px) {
+    .page-index .hero-video {
+        object-position: center;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .page-index .hero-video {
+        display: none;
+    }
+}
+/* ========================================
+   THE RAHA EXPERIENCE
+======================================== */
+
+.raha-experience {
+    padding: 72px 5%;
+    background: #F8F0E3;
+    color: #1E3B2C;
+}
+
+.experience-container {
+    max-width: 1320px;
+    margin: 0 auto;
+}
+
+/* Section heading */
+
+.experience-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.experience-label {
+    margin: 0 0 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: #8B7953;
+}
+
+.experience-header h2 {
+    margin: 0 0 16px;
+    font-family: 'Lora', serif;
+    font-size: clamp(28px, 3vw, 42px);
+    font-weight: 500;
+    line-height: 1.25;
+    color: #1E3B2C;
+}
+
+.experience-description {
+    max-width: 950px;
+    margin: 0 auto;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+    color: #6B7167;
+}
+
+/* Experience grid */
+
+.experience-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 36px 24px;
+    padding: 8px 0 40px;
+}
+
+.experience-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 8px 12px;
+}
+
+/* Experience icons */
+
+.experience-item i {
+    font-size: 30px;
+    color: #526D55;
+    margin-bottom: 14px;
+}
+
+.experience-item h3 {
+    margin: 0 0 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #1E3B2C;
+}
+
+.experience-item p {
+    margin: 0;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #77796E;
+}
+
+/* Comfort categories */
+
+.experience-comfort {
+    border-top: 1px solid #D6CCB8;
+    padding: 36px 0;
+    text-align: center;
+}
+
+.experience-comfort h3 {
+    margin: 0 0 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: #1E3B2C;
+}
+
+.comfort-options {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.comfort-option {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 140px;
+    padding: 14px 28px;
+    border: 1px solid #B9B8A6;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    color: #1E3B2C;
+    background: transparent;
+    box-sizing: border-box;
+}
+
+/* Kerala sightseeing banner */
+
+.experience-extension {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    align-items: stretch;
+    background: #EAE4D7;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.extension-image {
+    min-height: 200px;
+    overflow: hidden;
+    position: relative;
+}
+
+.extension-image img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.extension-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 32px 40px;
+}
+
+.extension-content h3 {
+    margin: 0 0 14px;
+    font-family: 'Lora', serif;
+    font-size: clamp(23px, 2.5vw, 32px);
+    font-weight: 500;
+    color: #1E3B2C;
+}
+
+.extension-content p {
+    margin: 0;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+    color: #6B7167;
+}
+
+/* ========================================
+   TABLET RESPONSIVENESS
+======================================== */
+
+@media (max-width: 900px) {
+
+    .raha-experience {
+        padding: 56px 5%;
+    }
+
+    .experience-grid {
+        gap: 28px 16px;
+    }
+
+    .experience-item h3 {
+        font-size: 16px;
+    }
+
+    .experience-extension {
+        grid-template-columns: 220px minmax(0, 1fr);
+    }
+
+    .extension-content {
+        padding: 28px;
+    }
+}
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 600px) {
+
+    .raha-experience {
+        padding: 48px 5%;
+    }
+
+    .experience-header {
+        margin-bottom: 28px;
+    }
+
+    .experience-description {
+        font-size: 15px;
+    }
+
+    .experience-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px 12px;
+        padding-bottom: 28px;
+    }
+
+    .experience-item {
+        padding: 8px 4px;
+    }
+
+    .experience-item:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .experience-item i {
+        font-size: 26px;
+        margin-bottom: 12px;
+    }
+
+    .experience-item h3 {
+        font-size: 15px;
+    }
+
+    .experience-item p {
+        font-size: 13px;
+    }
+
+    .experience-comfort {
+        padding: 28px 0;
+    }
+
+    .experience-comfort h3 {
+        font-size: 19px;
+    }
+
+    .comfort-options {
+        gap: 8px;
+    }
+
+    .comfort-option {
+        min-width: 0;
+        padding: 12px 16px;
+        font-size: 14px;
+    }
+
+    .experience-extension {
+        grid-template-columns: 1fr;
+    }
+
+    .extension-image {
+        min-height: 200px;
+    }
+
+    .extension-content {
+        padding: 24px;
+    }
+
+    .extension-content p {
+        font-size: 15px;
+    }
+}
+/* EXPERIENCE WHATSAPP CONTACT */
+
+.experience-contact {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 24px;
+    text-align: center;
+}
+
+.experience-contact p {
+    margin: 0;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: #1E3B2C;
+}
+
+.experience-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px 24px;
+    background: #1E3B2C;
+    color: #F8F0E3;
+    border: 1px solid #1E3B2C;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.experience-whatsapp i {
+    font-size: 21px;
+}
+
+.experience-whatsapp:hover {
+    background: #2D503E;
+    transform: translateY(-2px);
+    color: #F8F0E3;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .raha-experience {
+        padding: 32px 5%;
+    }
+
+    .experience-grid {
+        gap: 16px 12px;
+    }
+
+    .experience-contact {
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 20px;
+    }
+
+    .experience-whatsapp {
+        width: 100%;
+        max-width: 320px;
+        box-sizing: border-box;
+    }
 }

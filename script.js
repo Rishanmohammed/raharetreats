@@ -81,7 +81,7 @@ class Component extends DCLogic {
   renderVals() {
     const s = this.state;
     const v = {};
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < 6; i++) {
       v['open' + i] = s.open === i;
       v['sign' + i] = s.open === i ? '−' : '+';
       v['toggle' + i] = () => this.setState({ open: s.open === i ? -1 : i });
