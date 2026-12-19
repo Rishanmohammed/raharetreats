@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "raha-static",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["C:/Users/risha/AppData/Local/Temp/claude/s/027048440860/scratchpad/serve.js", "D:/WorkSpace/raha-retreats", "5520"],
+      "port": 5520
+    }
+  ]
+}
