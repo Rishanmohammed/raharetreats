@@ -1,0 +1,67 @@
+/* ========================================
+   RAHA RETREATS - GLOBAL STYLES
+======================================== */
+
+html {
+    scroll-padding-top: 12px;
+    background-color: #fcfaf4;
+}
+
+body {
+    margin: 0;
+}
+
+/* Hide old navigation */
+
+.source-nav {
+    display: none !important;
+}
+
+/* ========================================
+   SHARED HEADER
+======================================== */
+
+raha-bar {
+    display: block;
+    position: relative;
+    z-index: 90;
+    min-height: 71px;
+    background-color: #fcfaf4;
+}
+
+/* Retreat pages with secondary navigation */
+
+raha-bar[data-page="unwind"],
+raha-bar[data-page="restore"],
+raha-bar[data-page="rejuvenate"],
+raha-bar[data-page="signature"],
+raha-bar[data-page="celebrate"] {
+    min-height: 113px;
+}
+
+/* ========================================
+   SHARED FOOTER
+======================================== */
+
+raha-end {
+    display: block;
+}
+
+/* ========================================
+   MOBILE HEADER
+======================================== */
+
+@media (max-width: 800px) {
+
+    raha-bar {
+        min-height: 63px;
+    }
+
+    raha-bar[data-page="unwind"],
+    raha-bar[data-page="restore"],
+    raha-bar[data-page="rejuvenate"],
+    raha-bar[data-page="signature"],
+    raha-bar[data-page="celebrate"] {
+        min-height: 106px;
+    }
+}

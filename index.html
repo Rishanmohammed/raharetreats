@@ -1,48 +1,43 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en-GB">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>Ayurvedic Retreats in Kerala from Dubai | Raha Retreats</title>
 
     <meta
-        name="description"
-        content="Plan your Ayurvedic holiday in Kerala with Raha Retreats. Our Dubai team arranges flights, resort stays, therapies and personal experiences across Kerala."
-    >
+      name="description"
+      content="Plan your Ayurvedic holiday in Kerala with Raha Retreats. Our Dubai team arranges flights, resort stays, therapies and personal experiences across Kerala."
+    />
+
+    <meta name="robots" content="index, follow" />
+
+    <meta name="author" content="Raha Retreats" />
+
+    <link rel="canonical" href="https://raharetreats.ae/" />
+    <!-- Website Icons -->
+
+    <link rel="icon" href="./favicon.ico" sizes="any" />
+
+    <link rel="icon" type="image/png" sizes="96x96" href="./favicon.png" />
+
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="./apple-touch-icon.png"
+    />
+
+    <meta name="theme-color" content="#193D30" />
 
     <!-- Main Stylesheet -->
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="./cursor.css">
+    <link rel="stylesheet" href="./base.css" />
+    <link rel="stylesheet" href="style.css" />
 
-    <!-- Shared Component Styles -->
-    <style>
-        .source-nav {
-            display: none !important;
-        }
+  </head>
 
-        raha-bar {
-            display: block;
-            position: relative;
-            z-index: 90;
-        }
-
-        raha-end {
-            display: block;
-        }
-
-        html {
-            scroll-padding-top: 12px;
-        }
-
-        body {
-            margin: 0;
-        }
-    </style>
-</head>
-
-<body>
-
+  <body>
     <!-- ========================================
          SHARED HEADER
     ========================================= -->
@@ -50,646 +45,444 @@
     <raha-bar data-page="home"></raha-bar>
 
     <header class="source-nav" id="top">
+      <a href="#top">
+        <img src="logo.png" alt="Raha Retreats" />
+      </a>
 
-        <a href="#top">
-            <img src="logo.png" alt="Raha Retreats">
-        </a>
+      <nav>
+        <a href="#top">Home</a>
 
-        <nav>
-            <a href="#top">Home</a>
+        <button onclick="browse()">Our retreats ⌄</button>
 
-            <button onclick="browse()">
-                Our retreats ⌄
-            </button>
+        <a href="/about/how-we-work.html"> How we work </a>
 
-            <a href="/about/how-we-work.html">
-                How we work
-            </a>
+        <a href="/about/"> About us </a>
+      </nav>
 
-            <a href="/about/">
-                About us
-            </a>
-        </nav>
+      <button class="btn" onclick="plan()">Plan my holiday</button>
 
-        <button class="btn" onclick="plan()">
-            Plan my holiday
-        </button>
-
-        <button
-            id="menu"
-            aria-label="Menu"
-            aria-expanded="false"
-        >
-            ☰
-        </button>
-
+      <button id="menu" aria-label="Menu" aria-expanded="false">☰</button>
     </header>
-
 
     <!-- ========================================
          MAIN CONTENT
     ========================================= -->
 
     <main>
-
-        <!-- ========================================
+      <!-- ========================================
              HERO SECTION
         ========================================= -->
 
-        <section class="hero">
+      <section class="hero">
+        <!-- Background Video -->
+        <div class="gallery">
+          <video
+            class="hero-video"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            poster="dawn.webp"
+            aria-hidden="true"
+          >
+            <source src="assets/hero-vide.mp4" type="video/mp4" />
+          </video>
+        </div>
 
-            <!-- Background Video -->
-            <div class="gallery">
+        <!-- Hero Content -->
+        <div class="intro">
+          <h1>Ayurvedic holidays in Kerala from the UAE</h1>
 
-                <video
-                    class="hero-video"
-                    autoplay
-                    muted
-                    loop
-                    playsinline
-                    preload="metadata"
-                    poster="dawn.webp"
-                    aria-hidden="true"
-                >
-                    <source
-                        src="assets/hero-vide.mp4"
-                        type="video/mp4"
-                    >
-                </video>
+          <div class="display">
+            The luxury of<br />
+            <em>slowing down.</em>
+          </div>
 
-            </div>
+          <p>
+            When was the last time you took a holiday that was truly for you?
+          </p>
 
-            <!-- Hero Content -->
-            <div class="intro">
+          <p>
+            Discover authentic Ayurveda in Kerala, with handpicked resorts,
+            personalised programmes and a holiday thoughtfully planned by our
+            team in Dubai.
+          </p>
 
-                <h1>
-                    Ayurvedic holidays in Kerala from the UAE
-                </h1>
+          <a class="btn cream" href="#retreats"> Explore our retreats </a>
 
-                <div class="display">
-                    The luxury of<br>
-                    <em>slowing down.</em>
-                </div>
+          <button class="link" onclick="plan()">Plan my holiday ↗</button>
+        </div>
+      </section>
 
-                <p>
-                    When was the last time you took a holiday
-                    that was truly for you?
-                </p>
-
-                <p>
-                    Discover authentic Ayurveda in Kerala,
-                    with handpicked resorts, personalised programmes
-                    and a holiday thoughtfully planned by our team
-                    in Dubai.
-                </p>
-
-                <a class="btn cream" href="#retreats">
-                    Explore our retreats
-                </a>
-
-                <button class="link" onclick="plan()">
-                    Plan my holiday ↗
-                </button>
-
-            </div>
-
-        </section>
-
-
-        <!-- ========================================
+      <!-- ========================================
              OUR AYURVEDIC RETREATS
         ========================================= -->
 
-        <section id="retreats">
+      <section id="retreats">
+        <small>Our Ayurvedic retreats</small>
 
-            <small>Our Ayurvedic retreats</small>
+        <h2>What brings you <em>to Raha?</em></h2>
 
-            <h2>
-                What brings you <em>to Raha?</em>
-            </h2>
+        A break from your routine? A quieter mind? Or the feeling of being
+        yourself again?
 
-            A break from your routine? A quieter mind?
-            Or the feeling of being yourself again?
+        <!-- Retreat Cards Generated by JavaScript -->
+        <div class="cards"></div>
 
-            <!-- Retreat Cards Generated by JavaScript -->
-            <div class="cards"></div>
+        <a class="link" href="./our-retreats/"> Explore all retreats ↗ </a>
+        　
+        <button class="link" onclick="finder()">Help me choose →</button>
+      </section>
 
-            <a class="link" href="/our-retreats/">
-                Explore all retreats ↗
-            </a>
-            　
-            <button class="link" onclick="finder()">
-                Help me choose →
-            </button>
-
-        </section>
-
-
-        <!-- ========================================
+      <!-- ========================================
              THE RAHA DIFFERENCE
         ========================================= -->
 
-        <section id="why" aria-labelledby="difference-title">
+      <section id="why" aria-labelledby="difference-title">
+        <div class="difference">
+          <div class="why-intro">
+            <small>The Raha difference</small>
 
-            <div class="difference">
+            <h2 id="difference-title">
+              We plan<br />
+              around <em>you.</em>
+            </h2>
 
-                <div class="why-intro">
+            <p>
+              Tell us what you’d like from your break. Your Dubai advisor will
+              plan your stay in Kerala around you and the people travelling with
+              you.
+            </p>
+          </div>
 
-                    <small>The Raha difference</small>
+          <!-- Benefits Generated by JavaScript -->
+          <div class="benefits"></div>
 
-                    <h2 id="difference-title">
-                        We plan<br>
-                        around <em>you.</em>
-                    </h2>
+          <a class="link" href="/about/how-we-work.html"> How we work ↗ </a>
+        </div>
+      </section>
 
-                    <p>
-                        Tell us what you’d like from your break.
-                        Your Dubai advisor will plan your stay
-                        in Kerala around you and the people
-                        travelling with you.
-                    </p>
-
-                </div>
-
-                <!-- Benefits Generated by JavaScript -->
-                <div class="benefits"></div>
-
-                <a class="link" href="/about/how-we-work.html">
-                    How we work ↗
-                </a>
-
-            </div>
-
-        </section>
-
-
-        <!-- ========================================
+      <!-- ========================================
              BEYOND THE THERAPIES
         ========================================= -->
 
-        <section class="split" id="beyond">
+      <section class="split" id="beyond">
+        <div>
+          <small>Beyond the therapies</small>
 
-            <div>
+          <h2>There’s more to <em>your holiday.</em></h2>
 
-                <small>Beyond the therapies</small>
+          <p>
+            A leisurely afternoon on the backwaters. A taste of Kerala in a
+            local kitchen. Perhaps a few extra days in the hills.
+          </p>
 
-                <h2>
-                    There’s more to <em>your holiday.</em>
-                </h2>
+          <p>
+            Our travel experts tailor your Kerala experiences around your
+            interests, your companions and your Ayurvedic programme. All
+            arranged as part of one holiday.
+          </p>
 
-                <p>
-                    A leisurely afternoon on the backwaters.
-                    A taste of Kerala in a local kitchen.
-                    Perhaps a few extra days in the hills.
-                </p>
+          <button
+            class="link"
+            onclick="plan('A retreat with Kerala experiences')"
+          >
+            Personalise my holiday ↗
+          </button>
+        </div>
 
-                <p>
-                    Our travel experts tailor your Kerala experiences
-                    around your interests, your companions and your
-                    Ayurvedic programme. All arranged as part of
-                    one holiday.
-                </p>
+        <div class="pair">
+          <img src="5.webp" alt="Traditional Kerala houseboat" />
 
-                <button
-                    class="link"
-                    onclick="plan('A retreat with Kerala experiences')"
-                >
-                    Personalise my holiday ↗
-                </button>
+          <img src="cycle.webp" alt="Cycling together under coconut palms" />
+        </div>
+      </section>
 
-            </div>
-
-            <div class="pair">
-
-                <img
-                    src="5.webp"
-                    alt="Traditional Kerala houseboat"
-                >
-
-                <img
-                    src="cycle.webp"
-                    alt="Cycling together under coconut palms"
-                >
-
-            </div>
-
-        </section>
-
-
-        <!-- ========================================
+      <!-- ========================================
              THE RAHA EXCLUSIVE COLLECTION
         ========================================= -->
 
-        <section class="green" id="special">
+      <section class="green" id="special">
+        <small>The Raha Exclusive Collection</small>
 
-            <small>The Raha Exclusive Collection</small>
+        <h2>The luxury of having it <em>your way.</em></h2>
 
-            <h2>
-                The luxury of having it <em>your way.</em>
-            </h2>
+        <div class="duo">
+          <!-- Signature by Raha -->
+          <a href="/signature/">
+            <img src="1.webp" alt="Private pool villa" />
 
-            <div class="duo">
+            <div>
+              <small>Private Ayurvedic retreats</small>
 
-                <!-- Signature by Raha -->
-                <a href="/signature/">
+              <h3>Signature by Raha</h3>
 
-                    <img
-                        src="1.webp"
-                        alt="Private pool villa"
-                    >
+              <i>Some doors open only for you.</i>
 
-                    <div>
+              <p>
+                Private spa suites, pool villas and palace stays, with
+                business-class flights and a dedicated Raha team.
+              </p>
 
-                        <small>Private Ayurvedic retreats</small>
-
-                        <h3>Signature by Raha</h3>
-
-                        <i>Some doors open only for you.</i>
-
-                        <p>
-                            Private spa suites, pool villas and palace
-                            stays, with business-class flights and
-                            a dedicated Raha team.
-                        </p>
-
-                        <span class="link">
-                            Discover Signature ↗
-                        </span>
-
-                    </div>
-
-                </a>
-
-                <!-- Celebrate with Raha -->
-                <a href="/celebrate/">
-
-                    <img
-                        src="pic0.webp"
-                        alt="A candlelit table by the sea"
-                    >
-
-                    <div>
-
-                        <small>Bespoke celebrations</small>
-
-                        <h3>Celebrate with Raha</h3>
-
-                        <i>Some moments deserve more than a day.</i>
-
-                        <p>
-                            A surprise anniversary, a honeymoon,
-                            a birthday away or time to be cared
-                            for with your baby close by.
-                        </p>
-
-                        <span class="link">
-                            Celebrate with Raha ↗
-                        </span>
-
-                    </div>
-
-                </a>
-
+              <span class="link"> Discover Signature ↗ </span>
             </div>
+          </a>
 
-        </section>
+          <!-- Celebrate with Raha -->
+          <a href="/celebrate/">
+            <img src="pic0.webp" alt="A candlelit table by the sea" />
 
+            <div>
+              <small>Bespoke celebrations</small>
 
-        <!-- ========================================
+              <h3>Celebrate with Raha</h3>
+
+              <i>Some moments deserve more than a day.</i>
+
+              <p>
+                A surprise anniversary, a honeymoon, a birthday away or time to
+                be cared for with your baby close by.
+              </p>
+
+              <span class="link"> Celebrate with Raha ↗ </span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- ========================================
              THE RAHA EXPERIENCE
         ========================================= -->
 
-        <section id="included">
+      <section id="included">
+        <small>The Raha experience</small>
 
-            <small>The Raha experience</small>
+        <h2>You pack. <em>We’ll do the rest.</em></h2>
 
-            <h2>
-                You pack. <em>We’ll do the rest.</em>
-            </h2>
+        From the UAE to Kerala and back, one personalised package.
 
-            From the UAE to Kerala and back,
-            one personalised package.
+        <!-- Inclusion Icons Generated by JavaScript -->
+        <div class="icons"></div>
 
-            <!-- Inclusion Icons Generated by JavaScript -->
-            <div class="icons"></div>
+        <!-- Accommodation Categories -->
+        <div class="stay">
+          <h3>Your stay, <em>your way.</em></h3>
 
-            <!-- Accommodation Categories -->
-            <div class="stay">
+          <ul>
+            <li>Standard</li>
+            <li>Premium</li>
+            <li>Luxury</li>
+          </ul>
+        </div>
 
-                <h3>
-                    Your stay, <em>your way.</em>
-                </h3>
+        <p>
+          Inclusions vary by programme and resort. Your AED quote will list any
+          optional extras separately.
+        </p>
+      </section>
 
-                <ul>
-                    <li>Standard</li>
-                    <li>Premium</li>
-                    <li>Luxury</li>
-                </ul>
-
-            </div>
-
-            <p>
-                Inclusions vary by programme and resort.
-                Your AED quote will list any optional
-                extras separately.
-            </p>
-
-        </section>
-
-
-        <!-- ========================================
+      <!-- ========================================
              WHY KERALA
         ========================================= -->
 
-        <section id="why-kerala" aria-labelledby="kerala-title">
+      <section id="why-kerala" aria-labelledby="kerala-title">
+        <small>Why Kerala</small>
 
-            <small>Why Kerala</small>
+        <h2 id="kerala-title">
+          Kerala, the home of<br />
+          <em>Authentic Ayurveda</em>
+        </h2>
 
-            <h2 id="kerala-title">
-                Kerala, the home of<br>
-                <em>Authentic Ayurveda</em>
-            </h2>
+        <p>
+          In Kerala, Ayurveda isn’t an alternative. It’s mainstream medicine,
+          with more Ayurveda colleges and practitioners than anywhere else in
+          the world, according to Kerala Tourism.
+        </p>
 
-            <p>
-                In Kerala, Ayurveda isn’t an alternative.
-                It’s mainstream medicine, with more Ayurveda
-                colleges and practitioners than anywhere else
-                in the world, according to Kerala Tourism.
-            </p>
+        <ul>
+          <li><strong>1,000+</strong>native plants with medicinal value</li>
 
-            <ul>
+          <li><strong>~4 hrs</strong>direct flight from Dubai</li>
 
-                <li>
-                    <strong>1,000+</strong>native plants with medicinal value
-                </li>
+          <li><strong>Generations</strong>of family Ayurveda tradition</li>
 
-                <li>
-                    <strong>~4 hrs</strong>direct flight from Dubai
-                </li>
+          <li>
+            <strong>State-graded</strong>Ayurveda centres inspected by Kerala
+            Tourism
+          </li>
+        </ul>
+      </section>
 
-                <li>
-                    <strong>Generations</strong>of family Ayurveda tradition
-                </li>
-
-                <li>
-                    <strong>State-graded</strong>Ayurveda centres inspected by Kerala Tourism
-                </li>
-
-            </ul>
-
-        </section>
-
-
-        <!-- ========================================
+      <!-- ========================================
              THE RAHA STORY
         ========================================= -->
 
-        <section id="story">
+      <section id="story">
+        <div lang="ar" style="font: 48px Georgia; color: #997545">راحة</div>
 
-            <div
-                lang="ar"
-                style="font: 48px Georgia; color: #997545;"
-            >
-                راحة
-            </div>
+        <h2>Raha means <em>rest.</em></h2>
 
-            <h2>
-                Raha means <em>rest.</em>
-            </h2>
+        <i>The kind you rarely make time for.</i>
 
-            <i>The kind you rarely make time for.</i>
+        <p>
+          We spend so much of our lives making arrangements for everyone else.
+          For work, for family, for all the little things that somehow fill our
+          days.
+        </p>
 
-            <p>
-                We spend so much of our lives making arrangements
-                for everyone else. For work, for family, for all
-                the little things that somehow fill our days.
-            </p>
+        <p>
+          We thought it might be nice if, for once, someone made those
+          arrangements for you. That’s how Raha came to be.
+        </p>
 
-            <p>
-                We thought it might be nice if, for once,
-                someone made those arrangements for you.
-                That’s how Raha came to be.
-            </p>
+        <a class="link" href="/about/"> Meet Raha Retreats ↗ </a>
+      </section>
 
-            <a class="link" href="/about/">
-                Meet Raha Retreats ↗
-            </a>
-
-        </section>
-
-
-        <!-- ========================================
+      <!-- ========================================
              RETREAT FINDER
         ========================================= -->
 
-        <section class="green finder" id="finder">
+      <section class="green finder" id="finder">
+        <div>
+          <small>Retreat finder</small>
 
-            <div>
+          <h2>A little about <em>you.</em></h2>
 
-                <small>Retreat finder</small>
+          Answer three questions and our Dubai team will suggest two or three
+          holidays on WhatsApp.
 
-                <h2>
-                    A little about <em>you.</em>
-                </h2>
+          <br />
 
-                Answer three questions and our Dubai team
-                will suggest two or three holidays on WhatsApp.
+          <a
+            class="link"
+            href="https://wa.me/971557396766?text=I%27d%20like%20to%20visit%20your%20Dubai%20office"
+          >
+            Arrange a complimentary meeting in Dubai ↗
+          </a>
+        </div>
 
-                <br>
+        <button class="btn cream" onclick="finder()">Find my retreat</button>
+      </section>
 
-                <a
-                    class="link"
-                    href="https://wa.me/971557396766?text=I%27d%20like%20to%20visit%20your%20Dubai%20office"
-                >
-                    Arrange a complimentary meeting in Dubai ↗
-                </a>
-
-            </div>
-
-            <button class="btn cream" onclick="finder()">
-                Find my retreat
-            </button>
-
-        </section>
-
-
-        <!-- ========================================
+      <!-- ========================================
              FREQUENTLY ASKED QUESTIONS
         ========================================= -->
 
-        <section id="faq">
+      <section id="faq">
+        <small>Before you travel</small>
 
-            <small>Before you travel</small>
+        <h2>Frequently asked <em>questions</em></h2>
 
-            <h2>
-                Frequently asked <em>questions</em>
-            </h2>
+        <!-- FAQ 01 -->
+        <details>
+          <summary>
+            What’s included in an Ayurvedic holiday from the UAE?
+          </summary>
 
-            <!-- FAQ 01 -->
-            <details>
+          Flights, visa arrangements, travel insurance, transfers,
+          accommodation, meals and your Ayurvedic programme. Your advisor will
+          confirm the activities available at your resort.
+        </details>
 
-                <summary>
-                    What’s included in an Ayurvedic holiday
-                    from the UAE?
-                </summary>
+        <!-- FAQ 02 -->
+        <details>
+          <summary>
+            Can I request an Arabic-speaking assistant or a female therapist?
+          </summary>
 
-                Flights, visa arrangements, travel insurance,
-                transfers, accommodation, meals and your Ayurvedic
-                programme. Your advisor will confirm the activities
-                available at your resort.
+          Yes. Arabic-speaking assistants, female assistants and female
+          therapists can be arranged on request, subject to availability.
+        </details>
 
-            </details>
+        <!-- FAQ 03 -->
+        <details>
+          <summary>I’ve never tried Ayurveda. Where should I start?</summary>
 
-            <!-- FAQ 02 -->
-            <details>
+          Unwind combines gentle therapies with time to explore Kerala. Your
+          resort’s Ayurvedic doctor will explain your programme after a
+          consultation.
+        </details>
 
-                <summary>
-                    Can I request an Arabic-speaking assistant
-                    or a female therapist?
-                </summary>
+        <!-- FAQ 04 -->
+        <details>
+          <summary>Which retreat is right for me?</summary>
 
-                Yes. Arabic-speaking assistants, female assistants
-                and female therapists can be arranged on request,
-                subject to availability.
+          Choose Unwind for a short holiday, Restore for stress and sleep, or
+          Rejuvenate for a more immersive focus on physical wellbeing.
+        </details>
 
-            </details>
+        <!-- FAQ 05 -->
+        <details>
+          <summary>How long should I stay?</summary>
 
-            <!-- FAQ 03 -->
-            <details>
+          A short break starts at three nights. Longer Ayurvedic programmes run
+          from seven to 21 nights.
+        </details>
 
-                <summary>
-                    I’ve never tried Ayurveda. Where should I start?
-                </summary>
+        <!-- FAQ 06 -->
+        <details>
+          <summary>Can my family come without taking treatments?</summary>
 
-                Unwind combines gentle therapies with time to explore
-                Kerala. Your resort’s Ayurvedic doctor will explain
-                your programme after a consultation.
+          Yes. We’ll suggest rooms, dining arrangements and experiences for
+          everyone travelling. Age restrictions vary by resort.
+        </details>
 
-            </details>
+        <!-- FAQ 07 -->
+        <details>
+          <summary>Can I add sightseeing in Kerala?</summary>
 
-            <!-- FAQ 04 -->
-            <details>
+          We can plan excursions or extra nights around your therapies and your
+          doctor’s advice. Additional charges may apply.
+        </details>
 
-                <summary>
-                    Which retreat is right for me?
-                </summary>
+        <!-- FAQ 08 -->
+        <details>
+          <summary>When should I visit Kerala?</summary>
 
-                Choose Unwind for a short holiday, Restore for stress
-                and sleep, or Rejuvenate for a more immersive focus
-                on physical wellbeing.
+          The cooler months suit sightseeing, while the monsoon brings lush
+          landscapes and a quieter atmosphere.
+        </details>
 
-            </details>
+        <!-- FAQ 09 -->
+        <details>
+          <summary>How much does a retreat cost?</summary>
 
-            <!-- FAQ 05 -->
-            <details>
+          Your dates, duration, programme and room determine the price. We’ll
+          give you one quotation in AED with optional extras listed separately.
+        </details>
 
-                <summary>
-                    How long should I stay?
-                </summary>
+        <!-- FAQ 10 -->
+        <details>
+          <summary>Why book through Raha?</summary>
 
-                A short break starts at three nights.
-                Longer Ayurvedic programmes run from seven
-                to 21 nights.
+          Your Dubai advisor compares resorts, plans your travel and tailors the
+          time between therapies to you and your companions. You have one point
+          of contact throughout.
+        </details>
+      </section>
 
-            </details>
-
-            <!-- FAQ 06 -->
-            <details>
-
-                <summary>
-                    Can my family come without taking treatments?
-                </summary>
-
-                Yes. We’ll suggest rooms, dining arrangements
-                and experiences for everyone travelling.
-                Age restrictions vary by resort.
-
-            </details>
-
-            <!-- FAQ 07 -->
-            <details>
-
-                <summary>
-                    Can I add sightseeing in Kerala?
-                </summary>
-
-                We can plan excursions or extra nights around
-                your therapies and your doctor’s advice.
-                Additional charges may apply.
-
-            </details>
-
-            <!-- FAQ 08 -->
-            <details>
-
-                <summary>
-                    When should I visit Kerala?
-                </summary>
-
-                The cooler months suit sightseeing,
-                while the monsoon brings lush landscapes
-                and a quieter atmosphere.
-
-            </details>
-
-            <!-- FAQ 09 -->
-            <details>
-
-                <summary>
-                    How much does a retreat cost?
-                </summary>
-
-                Your dates, duration, programme and room
-                determine the price. We’ll give you one
-                quotation in AED with optional extras
-                listed separately.
-
-            </details>
-
-            <!-- FAQ 10 -->
-            <details>
-
-                <summary>
-                    Why book through Raha?
-                </summary>
-
-                Your Dubai advisor compares resorts,
-                plans your travel and tailors the time
-                between therapies to you and your companions.
-                You have one point of contact throughout.
-
-            </details>
-
-        </section>
-
-
-        <!-- ========================================
+      <!-- ========================================
              FINAL CALL TO ACTION
         ========================================= -->
 
-        <section class="closeout">
+      <section class="closeout">
+        <h2>
+          When was the last time<br />
+          <em>someone looked after you?</em>
+        </h2>
 
-            <h2>
-                When was the last time<br>
-                <em>someone looked after you?</em>
-            </h2>
+        <p>Perhaps it’s time.</p>
 
-            <p>Perhaps it’s time.</p>
+        <button class="btn cream" onclick="plan()">Plan my holiday</button>
 
-            <button class="btn cream" onclick="plan()">
-                Plan my holiday
-            </button>
+        <br />
 
-            <br>
-
-            <a class="link" href="https://wa.me/971557396766">
-                Speak to us on WhatsApp ↗
-            </a>
-
-        </section>
-
+        <a class="link" href="https://wa.me/971557396766">
+          Speak to us on WhatsApp ↗
+        </a>
+      </section>
     </main>
-
 
     <!-- ========================================
          SHARED FOOTER
@@ -697,33 +490,23 @@
 
     <raha-end></raha-end>
 
-
     <!-- ========================================
          ENQUIRY AND RETREAT FINDER MODAL
     ========================================= -->
 
     <dialog aria-label="Plan my holiday">
+      <button class="x" aria-label="Close" onclick="this.parentNode.close()">
+        ×
+      </button>
 
-        <button
-            class="x"
-            aria-label="Close"
-            onclick="this.parentNode.close()"
-        >
-            ×
-        </button>
-
-        <div id="panel"></div>
-
+      <div id="panel"></div>
     </dialog>
-
 
     <!-- ========================================
          JAVASCRIPT FILES
     ========================================= -->
 
     <script src="main.js"></script>
-  <script src="./raha-shared.js"></script>
-
-</body>
-
+    <script src="./raha-shared.js"></script>
+  </body>
 </html>

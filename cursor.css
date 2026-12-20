@@ -1,0 +1,101 @@
+/* ========================================
+   ANIMATED CUSTOM CURSOR
+======================================== */
+
+.cursor-dot,
+.cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 99999;
+    opacity: 0;
+}
+
+.cursor-dot {
+    width: 6px;
+    height: 6px;
+    background: #CDB27A;
+    transform: translate(-50%, -50%);
+}
+
+.cursor-ring {
+    width: 36px;
+    height: 36px;
+    border: 1.5px solid #CDB27A;
+    transform: translate(-50%, -50%);
+    transition:
+        width 0.25s ease,
+        height 0.25s ease,
+        background-color 0.25s ease;
+}
+
+.cursor-ring.active {
+    width: 58px;
+    height: 58px;
+    background-color: rgba(205, 178, 122, 0.12);
+}
+
+.cursor-visible .cursor-dot,
+.cursor-visible .cursor-ring {
+    opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    html.cursor-visible,
+    html.cursor-visible * {
+        cursor: none !important;
+    }
+}
+
+/* Disable on touchscreens and reduced-motion devices */
+
+@media (hover: none), (pointer: coarse),
+       (prefers-reduced-motion: reduce) {
+    .cursor-dot,
+    .cursor-ring {
+        display: none !important;
+    }
+}
+/* ========================================
+   CURSOR FIX FOR MODALS
+======================================== */
+
+/* Restore the normal cursor inside dialogs */
+
+html.cursor-visible dialog[open],
+html.cursor-visible dialog[open] * {
+    cursor: auto !important;
+}
+
+/* Show hand pointer on clickable elements */
+
+html.cursor-visible dialog[open] a,
+html.cursor-visible dialog[open] button,
+html.cursor-visible dialog[open] summary,
+html.cursor-visible dialog[open] select,
+html.cursor-visible dialog[open] [role="button"] {
+    cursor: pointer !important;
+}
+
+/* Show text cursor inside input fields */
+
+html.cursor-visible dialog[open] input,
+html.cursor-visible dialog[open] textarea {
+    cursor: text !important;
+}
+
+/* Hide animated cursor while a dialog is open */
+
+html:has(dialog[open]) .cursor-dot,
+html:has(dialog[open]) .cursor-ring {
+    opacity: 0 !important;
+}
+
+/* Restore normal cursor outside the dialog */
+
+html.cursor-visible:has(dialog[open]),
+html.cursor-visible:has(dialog[open]) * {
+    cursor: auto !important;
+}

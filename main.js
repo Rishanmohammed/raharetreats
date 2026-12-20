@@ -69,7 +69,7 @@ const retreats = [
 ======================================== */
 
 const url = (i) => {
-    return '/' + retreats[i][0].toLowerCase() + '/';
+    return './' + retreats[i][0].toLowerCase() + '/';
 };
 
 const put = (className, html) => {
