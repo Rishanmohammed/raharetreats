@@ -1,3 +1,4 @@
+const RAHA_BASE = new URL('./', document.currentScript.src).href;
 (() => {
   const bar = document.querySelector("raha-bar"),
     page = bar.dataset.page,
@@ -73,7 +74,37 @@
 header{background:#fcfaf4;border-bottom:1px solid #14342e18}main{height:70px;max-width:1160px;margin:auto;padding:0 22px;display:flex;align-items:center;gap:24px;justify-content:space-between}
 img{width:108px;display:block}nav,aside{display:flex;gap:30px;align-items:center}a:hover,button:hover,[aria-current]{color:#936e32}.plan{background:#173d30;padding:11px 20px;border-radius:32px;color:white;font-size:13px;white-space:nowrap}.plan:hover{background:#8b692f;color:white}aside{background:#f3efe5;justify-content:center;font-size:13px;padding:9px;overflow:auto;white-space:nowrap}aside a{padding:2px 5px}.hamb{display:none}
 @media(max-width:800px){.hamb{display:block;width:32px;height:40px;font-size:22px}main{height:62px;padding:0 5%;gap:12px}img{width:90px}.plan{margin-left:auto;font-size:12px;padding:10px 13px}nav{display:none;position:absolute;top:62px;inset-inline:0;z-index:10;background:#fcfaf4;box-shadow:0 15px 22px #14271b22;padding:8px 5% 18px}nav.open{display:grid;gap:0}nav a{padding:12px;border-top:1px solid #153b311a}aside{gap:13px;justify-content:safe center;padding:8px 12px;font-size:12px;scrollbar-width:none}aside a{padding:4px}}
-</style><header><main><a href="/" aria-label="Raha Retreats home"><img src="/logo.png" alt="Raha Retreats"></a><nav id="pages" aria-label="Main">${links[0] + links[1].replace("All retreats", "Our retreats") + links[7] + links[8]}</nav><button class="plan">${page === "signature" ? "Private enquiry" : page === "celebrate" ? "Plan my celebration" : sub ? "Plan my retreat" : "Plan my holiday"}　→</button><button class="hamb" aria-label="Menu" aria-expanded="false" aria-controls="pages">☰</button></main>${sub ? '<aside aria-label="On this page"></aside>' : ""}</header>`;
+</style>
+<header>
+    <main>
+        <a href="${RAHA_BASE}" aria-label="Raha Retreats home">
+            <img src="${RAHA_BASE}logo.png" alt="Raha Retreats">
+        </a>
+
+        <nav id="pages" aria-label="Main">
+            ${links[0] + links[1].replace("All retreats", "Our retreats") + links[7] + links[8]}
+        </nav>
+
+        <button class="plan">
+            ${page === "signature"
+                ? "Private enquiry"
+                : page === "celebrate"
+                ? "Plan my celebration"
+                : sub
+                ? "Plan my retreat"
+                : "Plan my holiday"}　→
+        </button>
+
+        <button class="hamb"
+            aria-label="Menu"
+            aria-expanded="false"
+            aria-controls="pages">
+            ☰
+        </button>
+    </main>
+
+    ${sub ? '<aside aria-label="On this page"></aside>' : ""}
+</header>`;
   const nav = head.querySelector("nav"),
     hamb = head.querySelector(".hamb");
   function toggle(open) {
@@ -129,7 +160,18 @@ dialog{background:#fcfaf4;color:#153e2d;border:0;border-radius:7px;padding:28px;
 @media(max-width:760px){footer{padding:30px 6% 86px}.grid{display:flex;flex-direction:column;gap:0}.grid>div,.grid>details{padding-block:16px;border-bottom:1px solid #ffffff26}.grid>div:first-child{padding-top:0}.grid>details{border:none}.talk{order:1}.visit{order:2}details{order:3}summary{cursor:pointer;margin:0}summary:after{content:'+';float:right;font-size:18px;line-height:1;margin-right:50px}details[open] summary:after{content:'−'}details[open] summary{margin-bottom:10px}details a{padding:6px 0}h3{margin-bottom:7px}.bottom{margin-top:0}.policies{display:grid;gap:6px}.policies span{display:none}.talk i{margin-bottom:5px}.talk p{margin-bottom:0}img{width:116px}address{max-width:285px}}
 </style>
 <footer><div class="grid">
-<div><a href="/"><img src="/ivory.png" alt="Raha Retreats"></a><i>The luxury of slowing down.</i><p class="muted">An initiative by<br>Skybound Travels, Dubai</p></div>
+<div>
+    <a href="${RAHA_BASE}">
+        <img src="${RAHA_BASE}ivory.png" alt="Raha Retreats">
+    </a>
+
+    <i>The luxury of slowing down.</i>
+
+    <p class="muted">
+        An initiative by<br>
+        Skybound Travels, Dubai
+    </p>
+</div>
 <div class="visit"><h3>Visit us</h3><address><b>Skybound Travel and Tourism LLC</b><br>9th floor, Royal Palm Business Center Tower<br>Next to Wafi City, Umm Hurair 2<br>Oud Metha, Dubai, United Arab Emirates</address><a class="gold" href="https://maps.app.goo.gl/GA6tcZooYrG2DrmE7" target="_blank" rel="noopener">Get directions →</a></div>
 <div class="talk"><h3>Talk to us</h3><i>Prefer a conversation? We're here.</i><a href="${contact}" target="_blank" rel="noopener">WhatsApp · +971 55 739 6766</a><p class="muted">Arabic-speaking assistance available</p></div>
 <details><summary>Explore</summary>${links.slice(1).join("")}</details></div>
@@ -327,79 +369,72 @@ dialog{background:#fcfaf4;color:#153e2d;border:0;border-radius:7px;padding:28px;
 ======================================== */
 
 (() => {
-    const supported = window.matchMedia(
-        '(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)'
-    );
+  const supported = window.matchMedia(
+    "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
+  );
 
-    if (!supported.matches) return;
+  if (!supported.matches) return;
 
-    if (document.querySelector('.cursor-ring')) return;
+  if (document.querySelector(".cursor-ring")) return;
 
-    const dot = document.createElement('div');
-    const ring = document.createElement('div');
+  const dot = document.createElement("div");
+  const ring = document.createElement("div");
 
-    dot.className = 'cursor-dot';
-    ring.className = 'cursor-ring';
+  dot.className = "cursor-dot";
+  ring.className = "cursor-ring";
 
-    dot.setAttribute('aria-hidden', 'true');
-    ring.setAttribute('aria-hidden', 'true');
+  dot.setAttribute("aria-hidden", "true");
+  ring.setAttribute("aria-hidden", "true");
 
-    document.body.append(dot, ring);
+  document.body.append(dot, ring);
 
-    let mouseX = 0;
-    let mouseY = 0;
-    let ringX = 0;
-    let ringY = 0;
-    let visible = false;
+  let mouseX = 0;
+  let mouseY = 0;
+  let ringX = 0;
+  let ringY = 0;
+  let visible = false;
 
-    document.addEventListener('mousemove', (event) => {
-        mouseX = event.clientX;
-        mouseY = event.clientY;
+  document.addEventListener("mousemove", (event) => {
+    mouseX = event.clientX;
+    mouseY = event.clientY;
 
-        if (!visible) {
-            ringX = mouseX;
-            ringY = mouseY;
-            visible = true;
+    if (!visible) {
+      ringX = mouseX;
+      ringY = mouseY;
+      visible = true;
 
-            document.documentElement.classList.add(
-                'cursor-visible'
-            );
-        }
-
-        dot.style.left = `${mouseX}px`;
-        dot.style.top = `${mouseY}px`;
-
-        const interactive = event.target.closest(
-            'a, button, input, textarea, select, summary, [role="button"]'
-        );
-
-        ring.classList.toggle('active', Boolean(interactive));
-    });
-
-    function animateCursor() {
-        ringX += (mouseX - ringX) * 0.15;
-        ringY += (mouseY - ringY) * 0.15;
-
-        ring.style.left = `${ringX}px`;
-        ring.style.top = `${ringY}px`;
-
-        requestAnimationFrame(animateCursor);
+      document.documentElement.classList.add("cursor-visible");
     }
 
-    function hideCursor() {
-        visible = false;
+    dot.style.left = `${mouseX}px`;
+    dot.style.top = `${mouseY}px`;
 
-        document.documentElement.classList.remove(
-            'cursor-visible'
-        );
-    }
-
-    document.documentElement.addEventListener(
-        'mouseleave',
-        hideCursor
+    const interactive = event.target.closest(
+      'a, button, input, textarea, select, summary, [role="button"]',
     );
 
-    window.addEventListener('blur', hideCursor);
+    ring.classList.toggle("active", Boolean(interactive));
+  });
 
-    animateCursor();
+  function animateCursor() {
+    ringX += (mouseX - ringX) * 0.15;
+    ringY += (mouseY - ringY) * 0.15;
+
+    ring.style.left = `${ringX}px`;
+    ring.style.top = `${ringY}px`;
+
+    requestAnimationFrame(animateCursor);
+  }
+
+  function hideCursor() {
+    visible = false;
+
+    document.documentElement.classList.remove("cursor-visible");
+  }
+
+  document.documentElement.addEventListener("mouseleave", hideCursor);
+
+  window.addEventListener("blur", hideCursor);
+
+  animateCursor();
 })();
