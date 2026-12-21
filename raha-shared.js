@@ -26,16 +26,16 @@ const RAHA_BASE = new URL('./', document.currentScript.src).href;
     "How we work",
     "About us",
   ];
-  const links = Object.keys(paths).map(
+ const links = Object.keys(paths).map(
     (k, i) =>
-      '<a href="' +
-      paths[k] +
-      '" ' +
-      (k === page ? 'aria-current="page"' : "") +
-      ">" +
-      labels[i] +
-      "</a>",
-  );
+        '<a href="' +
+        new URL(paths[k].replace(/^\/+/, ""), RAHA_BASE).href +
+        '" ' +
+        (k === page ? 'aria-current="page"' : "") +
+        ">" +
+        labels[i] +
+        "</a>"
+);
   const messages = {
     home: "Hello Raha, I'd love to plan a wellness holiday in Kerala. Could you help me get started?",
     "our-retreats":
