@@ -151,3 +151,26 @@ section,#retreats,.finder{padding-block:31px}.split{padding:0 var(--edge);grid-t
         display: none;
     }
 }
+/* ========================================
+   RETREAT FINDER BACKGROUND
+======================================== */
+
+.finder {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-color: #193D30;
+}
+
+.finder::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("./assets/finder-bg.webp");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.15;
+    z-index: -1;
+    pointer-events: none;
+}

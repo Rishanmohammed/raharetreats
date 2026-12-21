@@ -2705,7 +2705,7 @@
         </ul>
       </section>
       <section class="resort" id="resorts">
-        <img class="scene" src="kerala.webp" alt="" /><small
+        <img class="scene" src="../assets/unwind/betweenthe_hills.webp" alt="" /><small
           >Where you could stay</small
         >
         <h2>
@@ -2826,7 +2826,7 @@
           </p>
           <div class="pair">
             <div>
-              <img src="016.jpg" alt="Boat on Kerala’s backwaters" />
+              <img src="../assets/travelling_together.jpg" alt="Boat on Kerala’s backwaters" />
               <details>
                 <summary>Travelling together?</summary>
                 <p>
@@ -2841,7 +2841,7 @@
               </details>
             </div>
             <div>
-              <img src="013.jpg" alt="Periyar Lake in Thekkady" />
+              <img src="../assets/a_little_more-kerala.webp" alt="Periyar Lake in Thekkady" />
               <details open>
                 <summary>A little more Kerala?</summary>
                 <p>
@@ -2981,8 +2981,11 @@
           if (matchMedia("(max-width:800px)").matches) toggleItems(true);
         });
 
-      const by = (id) => document.getElementById(id),
-        pics = (n) => String(n).padStart(3, "0") + ".jpg";
+    const by = (id) => document.getElementById(id),
+    pics = (n) =>
+        typeof n === "string"
+            ? n
+            : String(n).padStart(3, "0") + ".jpg";
       const trips = [
         [
           "The Long Weekend",
@@ -2995,7 +2998,7 @@
             "Daily personalised therapies",
             "Unhurried free afternoons",
           ],
-          26,
+          "../assets/unwind/long_weekend.webp",
         ],
         [
           "A Taste of Kerala",
@@ -3008,7 +3011,7 @@
             "Daily personalised therapies",
             "Four curated Kerala experiences",
           ],
-          6,
+          "../assets/unwind/A_taste_of_kerala.webp",
         ],
         [
           "Sunrise and Stillness",
@@ -3021,7 +3024,7 @@
             "Daily personalised therapies",
             "Private guided yoga and meditation",
           ],
-          9,
+          "../assets/unwind/Sunrise_and_stillness.webp",
         ],
       ];
       by("cards").innerHTML = trips

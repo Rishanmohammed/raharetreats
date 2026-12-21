@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en-GB">
+<head>
   <meta charset="utf-8" /><meta
     name="viewport"
     content="width=device-width, initial-scale=1"
@@ -2093,9 +2094,11 @@
   </style>
    <link rel="stylesheet" href="../cursor.css">
   <link rel="stylesheet" href="../base.css" />
+</head>
+<body>
   <raha-bar data-page="rejuvenate"></raha-bar>
   <header class="source-nav" id="top">
-    <a href="/" aria-label="Raha Retreats home"
+    <a href="../" aria-label="Raha Retreats home"
       ><img src="logo.png" alt="Raha Retreats"
     /></a>
     <nav onclick="this.classList.remove('open')">
@@ -2966,13 +2969,13 @@
     <section class="wrap">
       <h2>Explore our <em>other retreats</em></h2>
       <div class="three related" id="related">
-        <button onclick="location.href = '/unwind/'">
+        <button onclick="location.href = '../unwind/'">
           <small>Ayurvedic wellness holiday</small><b>Raha Unwind</b
           ><span class="staylength">3–7 nights</span
           ><span style="margin-bottom: 18px"
             >A little Ayurveda. A lot of time for yourself.</span
           ><span class="btn">Explore Unwind</span></button
-        ><button onclick="location.href = '/restore/'">
+        ><button onclick="location.href = '../restore/'">
           <small>Stress and sleep retreat</small><b>Raha Restore</b
           ><span class="staylength">7–14 nights</span
           ><span style="margin-bottom: 18px">For a mind that needs rest.</span
@@ -3491,7 +3494,8 @@ ${names.map((name, k) => (places[i][4][k].length ? "<div>" + name + " · " + pla
       );
     };
     by("info")?.addEventListener("click", (e) => {
-      if (e.target.hash) by(e.target.hash.slice(1)).open = true;
+      const target = e.target.hash && by(e.target.hash.slice(1));
+      if (target) target.open = true;
     });
     const rail = by("experiences"),
       prevActBtn = by("prevAct"),
@@ -3519,4 +3523,5 @@ ${names.map((name, k) => (places[i][4][k].length ? "<div>" + name + " · " + pla
   </script>
 
   <script src="../raha-shared.js"></script>
+</body>
 </html>

@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en-GB">
+<head>
   <meta charset="utf-8" /><meta
     name="viewport"
     content="width=device-width, initial-scale=1"
@@ -2320,8 +2321,7 @@
         background: linear-gradient(transparent 0%, #102f250d 20%, #102f25 99%);
         height: clamp(255px, 70vw, 335px);
       }
-    }</style
-  ><style>
+    }</style><style>
     .hero h3 {
       max-width: 530px;
       text-wrap: balance;
@@ -2463,12 +2463,14 @@
       .groupTitle {
         font-size: 25px;
       }
-    }</style >
+    }</style>
   <link rel="stylesheet" href="../cursor.css">
   <link rel="stylesheet" href="../base.css" />
+</head>
+<body>
   <raha-bar data-page="restore"></raha-bar>
   <header class="source-nav" id="top">
-    <a href="/" aria-label="Raha Retreats home"
+    <a href="../" aria-label="Raha Retreats home"
       ><img src="logo.png" alt="Raha Retreats"
     /></a>
     <nav onclick="this.classList.remove('open')">
@@ -3136,7 +3138,7 @@
             </details>
           </div>
           <div>
-            <img loading="lazy" src="016.jpg" alt="Kerala backwaters" />
+            <img loading="lazy" src="../assets/restore/A_little_more_kerala.webp" alt="Kerala backwaters" />
             <details>
               <summary>A little more Kerala?</summary>
               <p>
@@ -3451,13 +3453,13 @@
     <section class="wrap">
       <h2>Explore our <em>other retreats</em></h2>
       <div class="three related" id="related">
-        <button onclick="location.href = '/unwind/'">
+        <button onclick="location.href = '../unwind/'">
           <small>Ayurvedic holiday</small><b>Raha Unwind</b
           ><span class="staylength">3–7 nights</span
           ><span style="margin-bottom: 18px"
             >Come for the holiday. Experience Ayurveda.</span
           ><span class="btn">Explore Unwind</span></button
-        ><button onclick="location.href = '/rejuvenate/'">
+        ><button onclick="location.href = '../rejuvenate/'">
           <small>Rejuvenation</small><b>Raha Rejuvenate</b
           ><span class="staylength">7–21 nights</span
           ><span style="margin-bottom: 18px"
@@ -3932,7 +3934,8 @@ ${names.map((name, k) => (places[i][4][k].length ? "<div>" + name + " · " + pla
       );
     };
  by("info")?.addEventListener("click", (e) => {
-  if (e.target.hash) by(e.target.hash.slice(1)).open = true;
+  const target = e.target.hash && by(e.target.hash.slice(1));
+  if (target) target.open = true;
 }); 
     const rail = by("experiences"),
       prevActBtn = by("prevAct"),
@@ -3959,4 +3962,5 @@ ${names.map((name, k) => (places[i][4][k].length ? "<div>" + name + " · " + pla
     updateActivities();
   </script>
   <script src="../raha-shared.js"></script>
+</body>
 </html>

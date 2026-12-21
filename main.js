@@ -36,7 +36,7 @@ function popup(html) {
 const retreats = [
     [
         'Unwind',
-        '037.jpg',
+        './assets/Raha_Unwind.webp',
         '3–7 nights',
         'A wellness holiday for you.',
         'unwind-kerala',
@@ -45,7 +45,7 @@ const retreats = [
     ],
     [
         'Restore',
-        '3.webp',
+        './assets/Raha_restore.webp',
         '7–14 nights',
         'When your mind won’t switch off.',
         'restore-kerala',
@@ -54,7 +54,7 @@ const retreats = [
     ],
     [
         'Rejuvenate',
-        '026.jpg',
+        './assets/Raha_rejuvinate.webp',
         '7–21 nights',
         'Time to feel like yourself again.',
         'rejuvenate-kerala',
