@@ -102,3 +102,7 @@ html {
 .retreat-back:hover span {
     transform: translateX(-5px);
 }
+/* Hide resort gallery by default */
+#gallery[hidden] {
+    display: none !important;
+}

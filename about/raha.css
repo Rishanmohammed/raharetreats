@@ -669,3 +669,18 @@ details[open] p,
         display: none;
     }
 }
+.team-photo {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+    border: 1px solid #947239;
+    display: block;
+    margin-bottom: 20px;
+    transition: transform 0.3s ease;
+}
+
+.team-photo:hover {
+    transform: scale(1.05);
+}
