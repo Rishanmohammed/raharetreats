@@ -23,7 +23,8 @@ body {
 
 raha-bar {
     display: block;
-    position: relative;
+    position: sticky;
+    top:0;
     z-index: 90;
     min-height: 71px;
     background-color: #fcfaf4;
@@ -64,4 +65,40 @@ raha-end {
     raha-bar[data-page="celebrate"] {
         min-height: 106px;
     }
+}
+html {
+    scroll-padding-top: 125px;
+}
+
+@media (max-width: 800px) {
+    html {
+        scroll-padding-top: 115px;
+    }
+}
+/* Back to retreats */
+.retreat-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    width: fit-content;
+    margin-bottom: 24px;
+    padding: 8px 0;
+    color: #fcfaf4;
+    font-size: 14px;
+    font-weight: 400;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.retreat-back span {
+    font-size: 20px;
+    transition: transform 0.3s ease;
+}
+
+.retreat-back:hover {
+    color: #f2d69b;
+}
+
+.retreat-back:hover span {
+    transform: translateX(-5px);
 }
