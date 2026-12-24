@@ -2504,6 +2504,7 @@
         }
       }
     </style>
+    <link rel="stylesheet" href="../css/resort-popup.css">
      <link rel="stylesheet" href="../cursor.css">
       <link rel="stylesheet" href="../base.css" />
   </head>
@@ -3076,32 +3077,16 @@
           `<img src="${pics(img)}" alt=""><div class="inside"><small>${subtitle} · ${nights}</small><h3>${name}</h3><p>${d}</p><small>Therapies you may experience</small><div class="tiles"><figure><img src="003.jpg" alt="A therapist massaging a forearm with oil"><figcaption><b>Abhyanga</b>Warm oil massage</figcaption></figure><figure><img src="004.jpg" alt="Oil flowing gently onto the forehead"><figcaption><b>Shirodhara</b>Oil over the forehead</figcaption></figure><figure><img src="005.jpg" alt="Traditional wooden steam cabinet"><figcaption><b>Swedana</b>Herbal steam bath</figcaption></figure></div><p>${extra} Your stay includes a doctor consultation, resort accommodation, all meals and travel from Dubai.</p><p class="note">Therapies vary by resort and by what your doctor recommends.</p><div class="actions"><button class="link" onclick="trip(${i})">Plan this retreat</button></div></div>`,
         );
       }
-      const routes = [
-        "Cochin (COK)|2\u20133 hrs",
-        "Cochin (COK)|2\u20133 hrs",
-        "Cochin (COK)|2\u20132\u00bd hrs",
-        "Trivandrum (TRV)|30\u201360 min",
-        "Trivandrum (TRV)|30\u201360 min",
-        "Trivandrum (TRV)|25\u201345 min",
-        "Cochin (COK)|4\u20135 hrs",
-        "Calicut (CCJ)|1\u20131\u00bd hrs",
-        "Coimbatore (CJB)|1\u00bd\u20132 hrs",
-        "Trivandrum (TRV)|Time on request",
-        "Cochin (COK)|1\u20131\u00bd hrs",
-      ];
-      function travel(i) {
-        let [port, drive] = routes[i].split("|");
-        return `<span class="airline"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10l2-1 8 1 6-6q5-3 3 2l-6 7 1 8-2 1-3-7-5 3-1 3-2-2-2-2 3-1 4-4Z"/></svg>${port}<span>·</span>${drive.startsWith("Time") ? "Drive time on request" : drive + " by car"}</span>`;
-      }
       let tierChoice = "Premium";
+      let centralResorts = [];
+      let settings = ["All resorts"];
+      let selectedFilter = 0;
+      let resortStatus = "Loading resorts…";
       function refreshTier() {
-        const i = places.findIndex((p) => p[0] === by("setting").value);
-        const options =
-          i === -2
-            ? ["Suite"]
-            : [4, 7].includes(i)
-              ? ["Standard", "Premium"]
-              : ["Standard", "Premium", "Luxury"];
+        const central = centralResorts.find(r => (r.displayName || r.name) === by("setting").value);
+        const allowed = ["Standard", "Premium", "Luxury"];
+        const available = central?.accommodationTiers?.filter(t => allowed.includes(t)) || [];
+        const options = available.length ? available : allowed;
         if (!options.includes(tierChoice))
           tierChoice = options.includes("Premium") ? "Premium" : options[0];
         by("levels").innerHTML = options
@@ -3119,222 +3104,25 @@
                 Luxury: "Extra privacy and premium amenities.",
               }[tierChoice] + " Subject to availability.";
       }
-      const settings = [
-          "All resorts",
-          "Backwaters",
-          "Beach",
-          "Hills",
-          "Forest",
-          "Riverside",
-        ],
-        places = [
-          ["Heritage bungalows on the backwaters", "Kumarakom", 1, 11],
-          ["A quiet retreat on the backwaters", "Kumarakom", 1, 7],
-          ["Garden villas by a quiet beach", "Mararikulam", 2, 8],
-          ["An Ayurveda village by the sea", "Chowara, near Kovalam", 2, 36],
-          [
-            "Sea-view villas on the Kovalam coast",
-            "Chowara, near Kovalam",
-            2,
-            37,
-          ],
-          ["Clifftop cottages above the Arabian Sea", "Kovalam", 2, 10],
-          ["Cottages in the spice hills", "Thekkady", 3, 12],
-          ["A wellness retreat in the Ghats foothills", "Kozhikode", 3, 13],
-          ["An Ayurvedic village in the forest", "Palakkad", 4, 35],
-          ["A riverside retreat near Trivandrum", "Near Trivandrum", 5, 16],
-          ["A riverside retreat near Athirappilly", "Athirappilly", 5, 15],
-        ];
-      by("chips").innerHTML = settings
-        .map((s, i) => '<button onclick="show(' + i + ')">' + s + "</button>")
-        .join("");
       function show(k) {
-        [...by("chips").children].forEach((b, i) =>
-          b.setAttribute("aria-pressed", i === k),
-        );
-        by("places").innerHTML = places
-          .map(([n, p, j, img], i) =>
-            k && k !== j
-              ? ""
-              : `<button class="place" onclick="resort(${i})"><img loading="lazy" src="${pics(img)}" alt=""><b>${n}</b><span>${p} · ${settings[j]}</span>${travel(i)}<span class="openGallery">View rooms & stay ↗</span></button>`,
-          )
-          .join("");
+        selectedFilter = k;
+        [...by("chips").children].forEach((b, i) => b.setAttribute("aria-pressed", String(i === k)));
+        const matches = centralResorts.filter(r => !k || r.setting === settings[k]);
+        by("places").replaceChildren(...matches.map(r => RahaResorts.createCard(r)));
+        if (!matches.length) by("places").textContent = resortStatus || "No resorts available.";
       }
-      show(0);
-      const clips = (i) => "stay" + i + ".mp4";
-      const features = [
-        [
-          "The backwaters",
-          6,
-          26,
-          "Heritage-style bungalows in Kumarakom, with time between therapies to watch the boats pass.",
-        ],
-        [
-          "Life on the lake",
-          16,
-          9,
-          "A quiet lakeside setting for slow mornings, yoga and unhurried afternoons in Kumarakom.",
-        ],
-        [
-          "The beach",
-          9,
-          3,
-          "Garden villas near the sand in Mararikulam, a setting for beach walks between treatments.",
-        ],
-        [
-          "The coast",
-          26,
-          5,
-          "A coastal Ayurveda village in Chowara for guests who want daily therapies close to the sea.",
-        ],
-        [
-          "The shoreline",
-          4,
-          9,
-          "A villa stay near Kovalam. Ask our team to check sea views for your preferred room category.",
-        ],
-        [
-          "The clifftop",
-          9,
-          26,
-          "A hillside setting overlooking the Arabian Sea. Ask about steps and access to the beach before choosing your cottage.",
-        ],
-        [
-          "The spice hills",
-          26,
-          3,
-          "A cottage stay in the green hills of Thekkady. Ask about adding a visit to Periyar Lake.",
-        ],
-        [
-          "The foothills",
-          3,
-          4,
-          "A secluded hillside setting near Kozhikode for guests looking for quiet time away from the coast.",
-        ],
-        [
-          "The village",
-          4,
-          26,
-          "Traditional cottages among mature trees in Palakkad, with Ayurveda at the centre of the stay.",
-        ],
-        [
-          "The river",
-          9,
-          5,
-          "A riverside setting near Trivandrum for a short stay surrounded by palms.",
-        ],
-        [
-          "The riverbank",
-          26,
-          4,
-          "A wooded riverside setting near Athirappilly. Ask about a waterfall visit on an extra sightseeing day.",
-        ],
-      ];
-      const captions = {
-        3: "Warm oil massage",
-        4: "Shirodhara",
-        5: "Herbal steam",
-        6: "A Kerala houseboat",
-        9: "Morning yoga",
-        16: "Kerala waterways",
-        26: "Ayurvedic oils",
-      };
-      let activeStay = 0,
-        slideIndex = 0;
-      function pauseFilm() {
-        by("stage")?.querySelector("video")?.pause();
+      function buildResortFilters() {
+        settings = ["All resorts", ...new Set(centralResorts.map(r => r.setting).filter(Boolean))];
+        by("chips").replaceChildren(...settings.map((label, i) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.textContent = label;
+          button.addEventListener("click", () => show(i));
+          return button;
+        }));
+        show(0);
       }
-      by("modal").addEventListener("close", pauseFilm);
-      function changeSlide(k) {
-        slideIndex = (k + 5) % 5;
-        const i = activeStay,
-          [name, , , cover] = places[i],
-          [first, a, b] = features[i];
-        const media = [cover, cover, a, b],
-          caption = [
-            first,
-            "Room · AI illustration",
-            captions[a],
-            captions[b],
-            "Video · Photo slideshow",
-          ][slideIndex];
-        pauseFilm();
-        by("stage").innerHTML =
-          slideIndex === 4
-            ? `<video aria-label="Illustrative photo slideshow for ${name}" controls playsinline preload="metadata" poster="${pics(cover)}" src="${clips(i)}"></video>`
-            : `<img draggable="false" src="${slideIndex === 1 ? "room" + i + ".webp" : pics(media[slideIndex])}" alt="${caption} — ${name}">`;
-        by("counter").textContent = slideIndex + 1 + " / 5 · " + caption;
-        Array.from(by("thumbs").children).forEach((btn, j) =>
-          btn.setAttribute("aria-current", String(j === slideIndex)),
-        );
-      }
-      function resort(i) {
-        activeStay = i;
-        const [n, p, j, img] = places[i],
-          [first, a, b, about] = features[i];
-        const msg =
-          "Hello Raha, I’m interested in " +
-          n +
-          " (" +
-          p +
-          ") for " +
-          (by("programme").value === "Help me choose"
-            ? "Raha Unwind"
-            : by("programme").value) +
-          ". Could you check dates, availability and prices in AED?";
-        const rows = [
-          [
-            "Rooms and family stays",
-            "Tell us how many adults and children are travelling and their ages. We’ll confirm room layouts, extra beds and rates for companions joining without therapies.",
-          ],
-          [
-            "Dining, Ayurveda and yoga",
-            "All three meals and daily Ayurvedic therapies are included. The resort doctor recommends your therapies after consultation. Yoga follows your programme schedule.",
-          ],
-          [
-            "Getting here",
-            "Our Dubai team arranges your flights and private airport transfers to and from " +
-              p +
-              ". We’ll confirm the airport and estimated drive time with your itinerary.",
-          ],
-          ["About the resort", about],
-        ];
-        popup(
-          `<div class="inside"><small>${p} · ${settings[j]}</small><h3>${n}</h3>${travel(i)}
- <div role="region" aria-label="Resort gallery"><div class="stage" id="stage"></div>
- <div class="controls"><button aria-label="Previous photo or video" onclick="changeSlide(slideIndex-1)">←</button><span id="counter" aria-live="polite"></span><button aria-label="Next photo or video" onclick="changeSlide(slideIndex+1)">→</button></div>
- <div class="thumbs" id="thumbs">${[img, img, a, b, img].map((src, k) => `<button aria-label="${k === 4 ? "Show video slideshow" : k === 1 ? "View room example" : "Show photo " + (k + 1)}" onclick="changeSlide(${k})"><img src="${k === 1 ? "room" + i + ".webp" : pics(src)}" alt="">${k === 1 ? "<span>Room</span>" : k === 4 ? "<span>▶ Video</span>" : ""}</button>`).join("")}</div></div>
- <p class="note">Illustrative photos, AI room example and video slideshow. Your proposal includes the resort name and actual room photos before you book.</p>
- ${rows.map(([title, body]) => `<details><summary>${title}</summary><p>${body}</p></details>`).join("")}
- <div class="ask"><p>Ask us about this stay on WhatsApp and we’ll check your dates.</p><a class="btn" href="https://wa.me/971557396766?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener noreferrer" onclick="pauseFilm()">Ask about this stay</a></div>
- <button class="link" style="margin-top:14px" onclick="choose('setting',places[${i}][0])">Add this stay to my enquiry</button></div>`,
-          true,
-        );
-        changeSlide(0);
-        let touch;
-        by("stage").ontouchstart = (e) => {
-          touch = e.touches[0];
-        };
-        by("stage").ontouchend = (e) => {
-          if (!touch || e.target.tagName === "VIDEO") return;
-          let dx = e.changedTouches[0].clientX - touch.clientX,
-            dy = e.changedTouches[0].clientY - touch.clientY;
-          if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4)
-            changeSlide(slideIndex + (dx < 0 ? 1 : -1));
-          touch = null;
-        };
-      }
-      by("modal").addEventListener("keydown", (e) => {
-        if (
-          !by("stage") ||
-          ["VIDEO", "SELECT", "INPUT"].includes(e.target.tagName)
-        )
-          return;
-        if (["ArrowLeft", "ArrowRight"].includes(e.key)) {
-          e.preventDefault();
-          changeSlide(slideIndex + (e.key === "ArrowRight" ? 1 : -1));
-        }
-      });
+      buildResortFilters();
   by("toggle").onclick = function () {
     const gallery = by("gallery");
 
@@ -3420,11 +3208,7 @@
         ...trips.map((t) => t[0]),
         ...others.map((t) => t[0]),
       ]);
-      by("setting").innerHTML =
-        options(["Let Raha recommend a stay", ...settings.slice(1)]) +
-        '<optgroup label="Specific stays">' +
-        options(places.map((p) => p[0])) +
-        "</optgroup>";
+      by("setting").replaceChildren(new Option("Let Raha recommend a stay"));
       refreshTier();
       by("setting").addEventListener("change", () => {
         refreshTier();
@@ -3510,6 +3294,40 @@
       updateActivities();
     </script>
 
+<script src="../js/resorts.js"></script>
+
+<script src="../js/resort-popup.js"></script>
+
+<script>
+    // JSON is the only source of resort data.
+    (async () => {
+      try {
+        centralResorts = await RahaResorts.getByRetreat("unwind");
+        resortStatus = "";
+        const select = by("setting");
+        const previous = select.value;
+        buildResortFilters();
+        select.replaceChildren(new Option("Let Raha recommend a stay"), ...settings.slice(1).map(name => new Option(name)));
+        if (centralResorts.length) {
+          const group = document.createElement("optgroup");
+          group.label = "Specific stays";
+          group.append(...centralResorts.map(r => new Option(r.displayName || r.name)));
+          select.append(group);
+        }
+        select.value = previous;
+        if (select.selectedIndex < 0) select.selectedIndex = 0;
+        refreshTier();
+        preview();
+      } catch (error) {
+        centralResorts = [];
+        resortStatus = "Unable to load resorts.";
+        buildResortFilters();
+        console.error("Resort data loading failed:", error);
+      }
+    })();
+</script>
+<script src="../js/resorts.js"></script>
+<script src="../js/resort-popup.js"></script>
     <script src="../raha-shared.js"></script>
   </body>
 </html>

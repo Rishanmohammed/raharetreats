@@ -1,0 +1,104 @@
+[
+    {
+        "id": "kairali",
+        "name": "Kairali Ayurvedic Healing Village",
+        "displayName": "An Ayurvedic village in the forest",
+        "location": "Palakkad",
+        "setting": "Forest",
+        "active": true,
+        "description": "Traditional cottages among mature trees in Palakkad, with Ayurveda at the centre of the stay.",
+        "retreats": [
+            "unwind"
+        ],
+        "accommodationTiers": [
+            "Standard",
+            "Premium",
+            "Luxury"
+        ],
+        "airport": {
+            "name": "Coimbatore",
+            "code": "CJB",
+            "transferTime": "1½–2 hrs"
+        },
+        "images": {
+            "cover": "assets/resorts/kairali/cover_image_kairali.webp",
+            "gallery": [
+                {
+                    "src": "assets/resorts/kairali/gallery/kairali_ayur.webp",
+                    "caption": "Ayurvedic wellness"
+                },
+                {
+                    "src": "assets/resorts/kairali/gallery/kairali_comfort.webp",
+                    "caption": "Rooms"
+                },
+                {
+                    "src": "assets/resorts/kairali/gallery/kairali_food.webp",
+                    "caption": "Kerala cuisine"
+                },
+                {
+                    "src": "assets/resorts/kairali/gallery/kairali_food2.webp",
+                    "caption": "Kerala cuisine"
+                },
+                {
+                    "src": "assets/resorts/kairali/gallery/kairal-_luxury1.webp",
+                    "caption": "Luxury accommodation"
+                },
+                {
+                    "src": "assets/resorts/kairali/gallery/kairali_luxury2.webp",
+                    "caption": "Luxury accommodation"
+                }
+            ],
+            "diningWellness": [
+                {
+                    "src": "assets/resorts/kairali/gallery/kairali_ayur.webp",
+                    "caption": "Ayurvedic wellness"
+                },
+                {
+                    "src": "assets/resorts/kairali/gallery/kairali_food.webp",
+                    "caption": "Kerala cuisine"
+                },
+                {
+                    "src": "assets/resorts/kairali/gallery/kairali_food2.webp",
+                    "caption": "Kerala cuisine"
+                }
+            ],
+            "surroundings": []
+        },
+        "videos": [
+            {
+                "type": "youtube",
+                "url": "https://www.youtube.com/watch?v=1RWUh8QEIpE",
+                "caption": "Explore the resort"
+            }
+        ],
+        "rooms": [
+            {
+                "id": "standard",
+                "name": "Standard",
+                "description": "",
+                "gallery": [
+                    "assets/resorts/kairali/rooms/deluxe/01.webp",
+                    "assets/resorts/kairali/rooms/deluxe/02.webp"
+                ]
+            },
+            {
+                "id": "premium",
+                "name": "Premium",
+                "description": "",
+                "gallery": [
+                    "assets/resorts/kairali/rooms/premium/01.webp",
+                    "assets/resorts/kairali/rooms/premium/02.webp"
+                ]
+            },
+            {
+                "id": "luxury",
+                "name": "Luxury",
+                "description": "",
+                "gallery": [
+                    "assets/resorts/kairali/rooms/luxury/01.webp",
+                    "assets/resorts/kairali/rooms/luxury/02.webp"
+                ]
+            }
+        ]
+    }
+]

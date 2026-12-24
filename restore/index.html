@@ -10,6 +10,7 @@
     name="description"
     content="Discover personalised Ayurvedic retreats in Kerala for stress relief, restful sleep and gentle movement. Choose 7 or 14 nights with travel from the UAE."
   />
+  <link rel="stylesheet" href="../css/resort-popup.css">
   <!-- Website Icons -->
 
 <link rel="icon" href="../favicon.ico" sizes="any">
@@ -2479,6 +2480,7 @@
         href="#resorts"
         onclick="
           filter(-1, 0);
+    loadResorts().then(() => {
           by('gallery').hidden = false;
           by('toggle').textContent = 'Hide resorts';
           by('toggle').setAttribute('aria-expanded', 'true');
@@ -3480,6 +3482,8 @@
       ×
     </button>
   </dialog>
+  <script src="../js/resorts.js"></script>
+  <script src="../js/resort-popup.js"></script>
   <script>
     const by = (id) => document.getElementById(id),
       pics = (n) => String(n).padStart(3, "0") + ".jpg";
@@ -3519,109 +3523,36 @@
       meeting: "I\u2019d like to meet the team in Dubai",
     };
 
-    const routes = [
-      "Coimbatore (CJB)|1\u00bd\u20132 hrs",
-      "Trivandrum (TRV)|30\u201360 min",
-      "Trivandrum (TRV)|30\u201360 min",
-      "Trivandrum (TRV)|25\u201345 min",
-      "Calicut (CCJ)|1\u20131\u00bd hrs",
-      "Coimbatore (CJB)|About 2 hrs",
-    ];
-    function travel(i) {
-      let [port, drive] = routes[i].split("|");
-      return `<span class="airline"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10l2-1 8 1 6-6q5-3 3 2l-6 7 1 8-2 1-3-7-5 3-1 3-2-2-2-2 3-1 4-4Z"/></svg>${port}<span>·</span>${drive.startsWith("Time") ? "Drive time on request" : drive + " by car"}</span>`;
-    }
     let tierChoice = "Premium";
+    let program = -1, setting = 0;
+    let settings = ["All resorts"], places = [];
+    let loadFailed = false;
+    const programmeDurations = [[7,14],[7],[7],[7,14],[7,14]];
+    const lengthLabel = (p,d) => d + " nights" + (+p === 4 && d === 14 ? " on request" : "");
+    const fits = (v,p,g) => (!g || v[2] === g) && (p < 0 || v[4][p].length > 0);
+    const nights = (v,p) => [...new Set(p < 0 ? v[4].flat() : v[4][p])].sort((a,b)=>a-b);
     function refreshTier() {
-      const i = +by("property").value;
-      const options =
-        i === 5
-          ? ["Suite"]
-          : [2, 4].includes(i)
-            ? ["Standard", "Premium"]
-            : ["Standard", "Premium", "Luxury"];
-      if (!options.includes(tierChoice))
-        tierChoice = options.includes("Premium") ? "Premium" : options[0];
-      by("levels").innerHTML = options
-        .map(
-          (t) =>
-            `<button type="button" aria-pressed="${t === tierChoice}" onclick="tierChoice='${t}';refreshTier();preview()">${t}${t === "Premium" ? "<small>Recommended</small>" : ""}</button>`,
-        )
-        .join("");
-      by("tierHint").textContent =
-        tierChoice === "Suite"
-          ? "Suite only · Rates on request"
-          : {
-              Standard: "A comfortable room with the essentials.",
-              Premium: "More space and thoughtful details.",
-              Luxury: "Extra privacy and premium amenities.",
-            }[tierChoice] + " Subject to availability.";
+      const r = places[+by("property").value]?.[3];
+      const defaults = ["Standard","Premium","Luxury"];
+      const options = r && Array.isArray(r.accommodationTiers) ? defaults.filter(t=>r.accommodationTiers.includes(t)) : defaults;
+      if (!options.includes(tierChoice)) tierChoice = options.includes("Premium") ? "Premium" : options[0] || "Help me choose";
+      by("levels").replaceChildren(...options.map(t=>{
+        const b=document.createElement("button"); b.type="button"; b.textContent=t;
+        b.setAttribute("aria-pressed",String(t===tierChoice)); b.onclick=()=>{tierChoice=t;refreshTier();preview();}; return b;
+      }));
+      by("tierHint").textContent = "Subject to availability.";
     }
-    const settings = ["All resorts", "Beach", "Forest", "Hills", "Heritage"];
-    const places = [
-      [
-        "An Ayurvedic village in the forest",
-        "Palakkad",
-        2,
-        35,
-        [[7], [7], [], [7], [7, 14]],
-        "Forest",
-        "Follow garden paths between your room and therapy appointments. Ask about time by the pool, a cooking demonstration or a cultural evening.",
-      ],
-      [
-        "An Ayurveda village by the sea",
-        "Chowara, near Kovalam",
-        1,
-        36,
-        [[14], [], [], [14], []],
-        "Beach",
-        "Spend time near the Arabian Sea between therapies. Ask about Kerala cooking demonstrations and cultural evenings.",
-      ],
-      [
-        "Sea-view villas on a quiet hilltop",
-        "Chowara, near Kovalam",
-        3,
-        37,
-        [[7], [], [], [7], []],
-        "Hills",
-        "A coastal stay with time by the pool. Ask about the cooking and cultural programme for your dates.",
-      ],
-      [
-        "Clifftop cottages above the Arabian Sea",
-        "Kovalam",
-        1,
-        10,
-        [[], [], [7], [], []],
-        "Beach",
-        "A clifftop setting for a quiet week together. Enjoy time by the pool or ask about a cooking demonstration and cultural evenings.",
-      ],
-      [
-        "A retreat in the Ghats foothills",
-        "Kozhikode",
-        3,
-        12,
-        [[7], [], [], [], [7, 14]],
-        "Hills",
-        "Make time for quiet afternoons by the pool in the foothills of the Western Ghats.",
-      ],
-      [
-        "A heritage palace for longer stays",
-        "Palakkad",
-        4,
-        34,
-        [[14], [], [], [], []],
-        "Heritage palace",
-        "Settle into a longer daily routine of personalised care and rest in a traditional palace setting.",
-      ],
-    ];
-    let program = -1,
-      setting = 0;
-
-    const lengthLabel = (k, d) =>
-      d + " nights" + (+k === 4 && d === 14 ? " on request" : "");
-    const fits = (v, p, g) => (!g || v[2] === g) && (p < 0 || v[4][p].length);
-    const nights = (v, p) =>
-      [...new Set(p < 0 ? v[4].flat() : v[4][p])].sort((a, b) => a - b);
+    async function loadResorts() {
+      try {
+        const data = await RahaResorts.getByRetreat("restore");
+        settings = ["All resorts", ...new Set(data.map(r=>r.setting).filter(Boolean))];
+        places = data.map(r=>[r.displayName || r.name,r.location,settings.indexOf(r.setting),r,names.map((n,i)=>{
+          const mapping=r.programmes?.["restore"];
+          return mapping && Array.isArray(mapping[n]) ? mapping[n].filter(d=>Number.isInteger(d)&&d>0) : mapping ? [] : programmeDurations[i];
+        })]);
+      } catch(error) { loadFailed=true; console.error("Resort loading failed",error); }
+      filter(program,0);
+    }
     function detail(i) {
       window.rahaPackage = true;
       popup(by("package" + i).innerHTML);
@@ -3635,170 +3566,21 @@
       if (open) gallery.scrollIntoView({ block: "start" });
     }
     by("toggle").onclick = () => setGallery(by("gallery").hidden);
-    function filter(p, g) {
-      program = p;
-      setting = g;
-      by("plans").innerHTML = ["All programmes", ...names]
-        .map(
-          (n, i) =>
-            `<button aria-pressed="${p === i - 1}" onclick="filter(${i - 1},0)">${n}</button>`,
-        )
-        .join("");
-      by("chips").innerHTML = settings
-        .map((n, i) =>
-          places.some((v) => fits(v, p, i))
-            ? `<button aria-pressed="${g === i}" onclick="filter(${p},${i})">${n}</button>`
-            : "",
-        )
-        .join("");
-      let count = 0;
-      by("places").innerHTML = places
-        .map((v, i) => {
-          if (!fits(v, p, g)) return "";
-          count++;
-          return `<button class="place" onclick="resort(${i})"><img loading="lazy" src="${pics(v[3])}" alt=""><b>${v[0]}</b><span>${v[1]} · ${nights(
-            v,
-            p,
-          )
-            .map((d) => lengthLabel(p === -1 && v[4][4].includes(d) ? 4 : p, d))
-            .join(
-              " · ",
-            )}</span>${travel(i)}<span class="openGallery">View rooms & stay ↗</span></button>`;
-        })
-        .join("");
-      by("matches").textContent =
-        count +
-        (count === 1 ? " stay" : " stays") +
-        (p === -1 ? " in Kerala" : " for " + names[p]);
-    }
-    let activeStay = 0,
-      slideIndex = 0;
-    const features = [
-      ["Forest village", 9, 3],
-      ["Above the beach", 8, 4],
-      ["Hilltop villas", 33, 9],
-      ["Clifftop setting", 4, 8],
-      ["Foothills", 9, 26],
-      ["Heritage palace", 26, 4],
-    ];
-    const clips = (i) => "stay" + i + ".mp4";
-    const rooms = [
-      "Standard, Premium or Luxury",
-      "Standard, Premium or Luxury",
-      "Standard or Premium",
-      "Standard, Premium or Luxury",
-      "Standard or Premium. We’ll confirm inclusions before you book",
-      "Suite only. Rates available on request",
-    ];
-    const captions = {
-      3: "Warm oil massage",
-      4: "Shirodhara",
-      6: "Backwaters",
-      8: "Kerala coast",
-      9: "Morning yoga",
-      16: "Waterways",
-      26: "Ayurvedic oils",
-      33: "Ayurvedic dining",
-    };
-    function pauseFilm() {
-      by("stage")?.querySelector("video")?.pause();
-    }
-    by("modal").addEventListener("close", pauseFilm);
-    function changeSlide(k) {
-      slideIndex = (k + 5) % 5;
-      const i = activeStay,
-        [name, , , cover] = places[i],
-        [first, a, b] = features[i];
-      const media = [cover, cover, a, b],
-        caption = [
-          first,
-          "Room · AI illustration",
-          captions[a],
-          captions[b],
-          "Video · Photo slideshow",
-        ][slideIndex];
-      pauseFilm();
-      by("stage").innerHTML =
-        slideIndex === 4
-          ? `<video aria-label="Illustrative photo slideshow for ${name}" controls playsinline preload="metadata" poster="${pics(cover)}" src="${clips(i)}"></video>`
-          : `<img draggable="false" src="${slideIndex === 1 ? "room" + i + ".webp" : pics(media[slideIndex])}" alt="${caption} — ${name}">`;
-      by("counter").textContent = slideIndex + 1 + " / 5 · " + caption;
-      Array.from(by("thumbs").children).forEach((btn, j) =>
-        btn.setAttribute("aria-current", String(j === slideIndex)),
-      );
-    }
-    function resort(i) {
-      activeStay = i;
-      const [n, p, j, img] = places[i],
-        [first, a, b] = features[i],
-        about = places[i][6];
-      const rows = [
-        [
-          "Rooms and family stays",
-          rooms[i] +
-            ". Tell us how many adults and children are travelling and their ages. We’ll confirm room layouts, extra beds and rates for companions joining without therapies.",
-        ],
-        [
-          "Dining, Ayurveda and yoga",
-          "All three meals and daily Ayurvedic therapies are included. The resort doctor recommends your therapies after consultation. Yoga follows your programme schedule.",
-        ],
-        [
-          "Getting here",
-          "Our Dubai team arranges your flights and airport transfers to and from " +
-            p +
-            ". We’ll confirm the airport and estimated drive time with your itinerary.",
-        ],
-        [
-          "About the resort and activities",
-          about + " We’ll check activities for your dates.",
-        ],
-      ];
-      popup(
-        `<div class="inside"><small>${p} · ${places[i][5] || settings[j]}</small><h3>${n}</h3>${travel(i)}
- <div role="region" aria-label="Resort gallery"><div class="stage" id="stage"></div>
- <div class="controls"><button aria-label="Previous photo or video" onclick="changeSlide(slideIndex-1)">←</button><span id="counter" aria-live="polite"></span><button aria-label="Next photo or video" onclick="changeSlide(slideIndex+1)">→</button></div>
- <div class="thumbs" id="thumbs">${[img, img, a, b, img].map((src, k) => `<button aria-label="${k === 4 ? "Show video slideshow" : k === 1 ? "View room example" : "Show photo " + (k + 1)}" onclick="changeSlide(${k})"><img src="${k === 1 ? "room" + i + ".webp" : pics(src)}" alt="">${k === 1 ? "<span>Room</span>" : k === 4 ? "<span>▶ Video</span>" : ""}</button>`).join("")}</div></div>
-<p class="note">Illustrative photos, AI room example and video slideshow. Your proposal includes the resort name and actual room photos before you book.</p>
-<h4>Offered for</h4>
-${names.map((name, k) => (places[i][4][k].length ? "<div>" + name + " · " + places[i][4][k].map((d) => lengthLabel(k, d)).join(" · ") + "</div>" : "")).join("")}
- ${rows.map(([title, body]) => `<details><summary>${title}</summary><p>${body}</p></details>`).join("")}
-
-<label>Programme<select id="stayplan" onchange="updateLength()">${names.map((name, k) => (places[i][4][k].length ? `<option value="${k}" ${k === program ? "selected" : ""}>${name}</option>` : "")).join("")}</select></label>
-<label>Length of stay<select id="staylength"></select></label>
-<div class="ask"><p>Ask us about this stay on WhatsApp and we’ll check your dates.</p><a class="btn" href="https://wa.me/971557396766" onclick="pauseFilm();this.href='https://wa.me/971557396766?text='+encodeURIComponent('Hello Raha, please check '+places[${i}][0]+' for '+names[+by('stayplan').value]+' · '+by('staylength').value)" target="_blank" rel="noopener noreferrer">Ask about this stay</a></div><button class="link" style="margin-top:14px" onclick="plan(+by('stayplan').value,${i},by('staylength').value)">Add this stay to my enquiry</button></div>`,
-        true,
-      );
-      updateLength();
-      changeSlide(0);
-      let touch;
-      by("stage").ontouchstart = (e) => {
-        touch = e.touches[0];
-      };
-      by("stage").ontouchend = (e) => {
-        if (!touch || e.target.tagName === "VIDEO") return;
-        let dx = e.changedTouches[0].clientX - touch.clientX,
-          dy = e.changedTouches[0].clientY - touch.clientY;
-        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4)
-          changeSlide(slideIndex + (dx < 0 ? 1 : -1));
-        touch = null;
-      };
-    }
-    by("modal").addEventListener("keydown", (e) => {
-      if (!by("stage") || ["VIDEO", "SELECT"].includes(e.target.tagName))
-        return;
-      if (["ArrowLeft", "ArrowRight"].includes(e.key)) {
-        e.preventDefault();
-        changeSlide(slideIndex + (e.key === "ArrowRight" ? 1 : -1));
+    function filter(p,g) {
+      program=p; setting=g;
+      function buttons(id, labels, selected, callback) {
+        by(id).replaceChildren(...labels.map(([value,label])=>{
+          const b=document.createElement("button"); b.type="button"; b.textContent=label;
+          b.setAttribute("aria-pressed",String(value===selected)); b.onclick=()=>callback(value); return b;
+        }));
       }
-    });
-
-    function updateLength() {
-      by("staylength").innerHTML = places[activeStay][4][+by("stayplan").value]
-        .map(
-          (d) =>
-            "<option>" + lengthLabel(by("stayplan").value, d) + "</option>",
-        )
-        .join("");
+      buttons("plans", [[-1,"All programmes"],...names.map((n,i)=>[i,n])],p,k=>filter(k,0));
+      buttons("chips",settings.map((n,i)=>[i,n]).filter(([i])=>!i||places.some(v=>fits(v,p,i))),g,k=>filter(p,k));
+      const list=places.filter(v=>fits(v,p,g));
+      by("places").replaceChildren(...list.map(v=>RahaResorts.createCard(v[3])));
+      if (!list.length) by("places").textContent=loadFailed?"Unable to load resorts.":"No resorts available for this selection.";
+      by("matches").textContent=list.length+" stay"+(list.length===1?"":"s")+" · Programme availability confirmed by your advisor";
+      sync(p,g,-1,"");
     }
     function setOptions(id, items, selected) {
       const el = by(id);
@@ -3822,7 +3604,7 @@ ${names.map((name, k) => (places[i][4][k].length ? "<div>" + name + " · " + pla
       );
       const validG = settings
         .map((t, k) => [k, k ? t : "No preference"])
-        .filter(([k]) => places.some((v) => fits(v, p, k)));
+        .filter(([k]) => !k || places.some((v) => fits(v, p, k)));
       setOptions("setting", validG, g);
       g = +by("setting").value;
       const list = places
@@ -3830,23 +3612,16 @@ ${names.map((name, k) => (places[i][4][k].length ? "<div>" + name + " · " + pla
         .filter(([k]) => fits(places[k], p, g));
       setOptions("property", [[-1, "Let Raha recommend a stay"], ...list], i);
       i = +by("property").value;
-      by("staychoice").innerHTML =
-        '<option value="auto">Let Raha recommend a stay</option><optgroup label="Settings">' +
-        validG
-          .slice(1)
-          .map(([k, t]) => `<option value="g${k}">${t}</option>`)
-          .join("") +
-        '</optgroup><optgroup label="Specific stays">' +
-        places
-          .map((v, k) =>
-            fits(v, p, 0) ? `<option value="i${k}">${v[0]}</option>` : "",
-          )
-          .join("") +
-        "</optgroup>";
+      const staychoice = by("staychoice");
+      const groups = document.createElement("optgroup"), stays = document.createElement("optgroup");
+      groups.label="Settings"; stays.label="Specific stays";
+      groups.append(...validG.slice(1).map(([k,t])=>new Option(t,"g"+k)));
+      stays.append(...places.flatMap((v,k)=>fits(v,p,0)?[new Option(v[0],"i"+k)]:[]));
+      staychoice.replaceChildren(new Option("Let Raha recommend a stay","auto"),groups,stays);
       by("staychoice").value = i >= 0 ? "i" + i : g ? "g" + g : "auto";
       let ds = [
         ...new Set(
-          (i < 0 ? list : [[i]]).flatMap(([k]) => nights(places[k], p)),
+          list.length ? (i < 0 ? list : [[i]]).flatMap(([k]) => nights(places[k], p)) : (p < 0 ? programmeDurations.flat() : programmeDurations[p] || []),
         ),
       ]
         .sort((a, b) => a - b)
