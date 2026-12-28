@@ -2484,6 +2484,7 @@
           by('gallery').hidden = false;
           by('toggle').textContent = 'Hide resorts';
           by('toggle').setAttribute('aria-expanded', 'true');
+            });
         "
         >Resorts</a
       ><a href="#beyond">Activities</a><a href="#faq">FAQs</a>
@@ -3673,8 +3674,7 @@
         .filter(Boolean)
         .join("\n");
     }
-    filter(-1, 0);
-    sync(-1, 0, -1, "");
+    loadResorts();
     by("modal").addEventListener("close", () => {
       if (!by("modal").open) by("body").replaceChildren();
     });

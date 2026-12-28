@@ -8,7 +8,10 @@
         "active": true,
         "description": "Traditional cottages among mature trees in Palakkad, with Ayurveda at the centre of the stay.",
         "retreats": [
-            "unwind"
+            "unwind",
+            "restore",
+            "rejuvenate"
+
         ],
         "accommodationTiers": [
             "Standard",
@@ -40,7 +43,7 @@
                     "caption": "Kerala cuisine"
                 },
                 {
-                    "src": "assets/resorts/kairali/gallery/kairal-_luxury1.webp",
+                    "src": "assets/resorts/kairali/gallery/kairali_luxury1.webp",
                     "caption": "Luxury accommodation"
                 },
                 {
@@ -77,8 +80,8 @@
                 "name": "Standard",
                 "description": "",
                 "gallery": [
-                    "assets/resorts/kairali/rooms/deluxe/01.webp",
-                    "assets/resorts/kairali/rooms/deluxe/02.webp"
+                    "assets/resorts/kairali/rooms/standard/kairali_comfort.webp"
+                   
                 ]
             },
             {
@@ -86,8 +89,8 @@
                 "name": "Premium",
                 "description": "",
                 "gallery": [
-                    "assets/resorts/kairali/rooms/premium/01.webp",
-                    "assets/resorts/kairali/rooms/premium/02.webp"
+                    "assets/resorts/kairali/rooms/premium/kairali_signature.webp"
+                 
                 ]
             },
             {
@@ -95,8 +98,9 @@
                 "name": "Luxury",
                 "description": "",
                 "gallery": [
-                    "assets/resorts/kairali/rooms/luxury/01.webp",
-                    "assets/resorts/kairali/rooms/luxury/02.webp"
+                    "assets/resorts/kairali/rooms/luxury/kairali_luxury1.webp",
+                    "assets/resorts/kairali/rooms/luxury/kairali_luxury2.webp",
+                    "assets/resorts/kairali/rooms/luxury/kairali_luxury2.webp"
                 ]
             }
         ]
