@@ -134,7 +134,7 @@
             q('#resort-popup-title').textContent=name(); q('.rp-location').textContent=[resort.location,resort.setting].filter(Boolean).join(' · '); q('.rp-airport').textContent=airportText();
             buildTabs(); showTab('overview');
             const message=['Hello Raha Retreats,','','I would like to enquire about this stay.',`Retreat: ${document.getElementById('programme')?.value||'Ayurvedic retreat'}`,`Preferred stay: ${name()}`,`Location: ${resort.location||''}`].join('\n');
-            q('.rp-whatsapp').href=`https://wa.me/971557396766?text=${encodeURIComponent(message)}`;
+            q('.rp-whatsapp').href=`https://wa.me/971527406130?text=${encodeURIComponent(message)}`;
             const button=q('.rp-enquire'), setting=document.getElementById('setting');
             button.hidden=typeof window.choose!=='function'||!setting||![...setting.options].some(o=>o.value===name());
             button.onclick=()=>{dialog.close();window.choose('setting',name());};

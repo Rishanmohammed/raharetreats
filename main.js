@@ -155,7 +155,7 @@ function plan(choice = '') {
             date.value;
 
         window.open(
-            'https://wa.me/971557396766?text=' +
+            'https://wa.me/971527406130?text=' +
             encodeURIComponent(message),
             '_blank',
             'noopener'
@@ -477,7 +477,7 @@ function finder(i = 0) {
                 class="btn"
                 target="_blank"
                 rel="noopener"
-                href="https://wa.me/971557396766?text=${encodeURIComponent(message)}"
+                href="https://wa.me/971527406130?text=${encodeURIComponent(message)}"
             >
                 Review on WhatsApp
             </a>

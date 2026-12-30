@@ -70,6 +70,6 @@ function updatePreview(){preview.textContent=buildMessage()}
 preview.parentElement.ontoggle=updatePreview
 enquiry.oninput=()=>queueMicrotask(updatePreview)
 enquiry.onchange=updatePreview
-enquiry.onsubmit=e=>{e.preventDefault();window.open('https://wa.me/971557396766?text='+encodeURIComponent(buildMessage()),'_blank','noopener')}
+enquiry.onsubmit=e=>{e.preventDefault();window.open('https://wa.me/971527406130?text='+encodeURIComponent(buildMessage()),'_blank','noopener')}
 function swipeOn(el,change){let x,y;el.addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});el.addEventListener('touchend',e=>{let d=e.changedTouches[0].clientX-x;if(Math.abs(d)>50&&Math.abs(e.changedTouches[0].clientY-y)<Math.abs(d))change(d>0?-1:1)},{passive:true})}
 swipeOn(document.querySelector('.hero'),slide);swipeOn(unbox,n=>reveal((frame+n+3)%3));swipeOn(mainPic.parentNode,touch)

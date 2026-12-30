@@ -54,7 +54,7 @@ const RAHA_BASE = new URL('./', document.currentScript.src).href;
       "Hello Raha, I'd love to speak to your team about a holiday in Kerala.",
     how: "Hello Raha, I'd like to understand how you plan a personalised retreat in Kerala.",
   };
-  const wa = (m) => "https://wa.me/971557396766?text=" + encodeURIComponent(m);
+  const wa = (m) => "https://wa.me/971527406130?text=" + encodeURIComponent(m);
   const contact = wa(messages[page]);
   const style =
     "<style>*{box-sizing:border-box}a,button{font:inherit;color:inherit;text-decoration:none;cursor:pointer}button{border:0;background:none;padding:0}a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #bf914a;outline-offset:3px} [hidden]{display:none!important} :host{font:14px/1.55 Arial,sans-serif;color:#183c30;letter-spacing:normal;text-align:left;text-transform:none} </style>";
@@ -360,7 +360,7 @@ dialog{background:#fcfaf4;color:#153e2d;border:0;border-radius:7px;padding:28px;
   });
   document.addEventListener("click", () => queueMicrotask(sync));
   document
-    .querySelectorAll('a[href="https://wa.me/971557396766"]')
+    .querySelectorAll('a[href="https://wa.me/971527406130"]')
     .forEach((a) => (a.href = contact));
   sync();
 })();

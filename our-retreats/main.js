@@ -38,7 +38,7 @@ function plan(choice = "") {
     e.preventDefault();
     let [type, date, group] = e.target.elements;
     window.open(
-      "https://wa.me/971557396766?text=" +
+      "https://wa.me/971527406130?text=" +
         encodeURIComponent(
           "Hello Raha, I’d like to plan a holiday in Kerala. " +
             type.value +
