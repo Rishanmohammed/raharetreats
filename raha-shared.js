@@ -173,7 +173,7 @@ dialog{background:#fcfaf4;color:#153e2d;border:0;border-radius:7px;padding:28px;
     </p>
 </div>
 <div class="visit"><h3>Visit us</h3><address><b>Skybound Travel and Tourism LLC</b><br>9th floor, Royal Palm Business Center Tower<br>Next to Wafi City, Umm Hurair 2<br>Oud Metha, Dubai, United Arab Emirates</address><a class="gold" href="https://maps.app.goo.gl/GA6tcZooYrG2DrmE7" target="_blank" rel="noopener">Get directions →</a></div>
-<div class="talk"><h3>Talk to us</h3><i>Prefer a conversation? We're here.</i><a href="${contact}" target="_blank" rel="noopener">WhatsApp · +971 55 739 6766</a><p class="muted">Arabic-speaking assistance available</p></div>
+<div class="talk"><h3>Talk to us</h3><i>Prefer a conversation? We're here.</i><a href="${contact}" target="_blank" rel="noopener">WhatsApp · +971 52 740 6130</a><p class="muted">Arabic-speaking assistance available</p></div>
 <details><summary>Explore</summary>${links.slice(1).join("")}</details></div>
 <div class="bottom"><div class="policies">${Object.entries(policies)
       .map(([k, v]) => '<a href="#' + k + '">' + v[0] + "</a>")
